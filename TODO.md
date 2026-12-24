@@ -11,14 +11,17 @@ Done
 - [x] AI triage (Claude with a keyword fallback), Urdu/Roman Urdu detection, duplicates, analytics logic
 - [x] Citizen pages written: home, map, track, register, login, report, my complaints, detail, notifications
 - [x] Server actions for citizens and admins
+- [x] Admin panel: dashboard, complaints, detail, map, analytics, settings
+- [x] Browser test in demo mode: register, Urdu report with photo, assign, resolve, notifications, tracking, duplicates, access control, phone width
+- [x] Tests, lint, type check and production build
+- [x] `.env.example`, README, GitHub Actions checks, Vercel instructions
 
-Remaining, in order
-- [ ] Admin panel: `app/admin/login`, `app/admin/(panel)/` layout, dashboard, complaints list and detail, map, analytics, settings
-- [ ] Charts in `components/charts` (Recharts)
-- [ ] Browser test of every workflow: register, report with photo, admin assigns and resolves, notification, tracking, access control, mobile
-- [ ] Extra tests: demo store, `safePath`, image type check
-- [ ] `npm run lint`, `npm run typecheck`, `npm test`, `npm run build` all clean
-- [ ] `.env.example`, README rewrite, GitHub and Vercel preparation
+Next steps, in order (they need the owner's accounts; README explains each)
+1. Set your own Git name and email, then create the GitHub repository and push.
+2. Create the Supabase project, run both migrations, fill in `.env.local`.
+3. Repeat the browser test against live Supabase, including photo upload and email confirmation.
+4. Add a Claude key and try real photos and the "Ask Claude" button on Analytics.
+5. Import the repository in Vercel and add the same variables.
 
 Needs the owner's accounts (the app runs in demo mode without them)
 - [ ] Live Supabase project: run both files in `supabase/migrations`, then promote one user to admin
@@ -62,6 +65,8 @@ complaints; the public sees only `list_public_complaints` and `track_complaint`.
 - `proxy.ts` only refreshes the session. Every page and action checks access itself.
 - Next.js 16 differs from older versions: read `node_modules/next/dist/docs/` first.
 
-## Known issues
+## Known issues and unfinished work
 
-- None open. The citizen forms have not been tested in the browser yet.
+- Live Supabase and live Claude are untested (see the next steps).
+- "Use my location" was not tested with a real device position.
+- Critical complaints use their category's target time; priority does not shorten it.

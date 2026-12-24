@@ -81,7 +81,10 @@ async function Detail({ params }: Pick<PageProps<"/admin/complaints/[id]">, "par
                       <Link href={`/admin/complaints/${item.id}`} className="link"><CitizenText>{item.title}</CitizenText></Link>
                       <p className="text-sm text-muted">{item.reference} · {Math.round(distance)} m away · {formatPercent(score)} match · {formatRelative(item.createdAt)}</p>
                     </div>
-                    <form action={setDuplicate.bind(null, c.id, item.id)}><SubmitButton className="btn-outline">Mark as duplicate of this</SubmitButton></form>
+                    {/* The older report stays the original, whichever one is open. */}
+                    {item.createdAt < c.createdAt
+                      ? <form action={setDuplicate.bind(null, c.id, item.id)}><SubmitButton className="btn-outline">This one repeats it</SubmitButton></form>
+                      : <form action={setDuplicate.bind(null, item.id, c.id)}><SubmitButton className="btn-outline">It repeats this one</SubmitButton></form>}
                   </li>
                 ))}
               </ul>
@@ -128,7 +131,7 @@ async function Detail({ params }: Pick<PageProps<"/admin/complaints/[id]">, "par
           <section className="card p-6">
             <h2 className="text-lg font-semibold">Location</h2>
             <p className="mt-1 mb-4 text-muted">
-              {c.address && <><CitizenText>{c.address}</CitizenText>, </>}{areaName(c.area)} ·{" "}
+              {c.address && <CitizenText>{c.address}</CitizenText>}{!c.address.includes(areaName(c.area)) && `${c.address && ", "}${areaName(c.area)}`} ·{" "}
               <a className="link" target="_blank" rel="noreferrer" href={`https://www.openstreetmap.org/?mlat=${c.lat}&mlon=${c.lng}#map=18/${c.lat}/${c.lng}`}>Open in OpenStreetMap</a>
             </p>
             <ComplaintMap legend={false} className="h-72" label="Complaint location" points={[{ id: c.id, lat: c.lat, lng: c.lng, title: c.title, meta: areaName(c.area), status: c.status, statusLabel: STATUS_META[c.status].label }]} />

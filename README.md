@@ -1,36 +1,102 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CivicFix AI
 
-## Getting Started
+Citizens of a city report potholes, garbage, water and lighting problems in English, Urdu or Roman
+Urdu. AI suggests the category and priority, staff assign and resolve each complaint, and the
+citizen follows it until it is fixed. The city is Lahore, Pakistan.
 
-First, run the development server:
+A student project, not an official government service.
+
+## Features
+
+**Citizens** register, describe a problem, add a photo, and pick the place on a map. They are warned if
+someone nearby already reported it, get a reference number, and are notified of every status change.
+Anyone can track a reference or browse the city map without an account.
+
+**Staff** get a dashboard, search and filters, assignment to departments and crews, notes to the citizen or for staff only,
+duplicate suggestions, a map with hotspots, analytics by period and area, and settings
+for categories, target times and crews.
+
+**AI** (Claude) reads the text and the photo together and suggests a category, a priority, a title and an English
+summary. It can also write insights from the analytics figures. Without an API key, keyword rules do the
+sorting and the interface says that the photo was not analysed. People always make the final decision.
+
+## Run it
+
+You need [Node.js](https://nodejs.org) 24.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000. With no settings, the app runs in **demo mode**: invented sample complaints
+stored in the local `.data` folder, and one-click entry as a demo citizen or administrator.
+To start the demo again from scratch, stop the server and delete `.data`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Connect Supabase
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Create a project at [supabase.com](https://supabase.com).
+2. In the SQL Editor, run `supabase/migrations/0001_schema.sql`, then `0002_catalog.sql`.
+3. Copy `.env.example` to `.env.local` and fill in the project URL and the publishable key.
+4. Restart the server and register an account in the app.
+5. Make that account an administrator in the SQL Editor:
 
-## Learn More
+   ```sql
+   update public.profiles set role = 'admin' where email = 'you@example.com';
+   ```
 
-To learn more about Next.js, take a look at the following resources:
+Supabase sends a confirmation email by default. Set your site address under
+Authentication > URL Configuration so that its link opens the right site.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Connect Claude
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Create an API key in the [Claude Console](https://platform.claude.com) and put it in `ANTHROPIC_API_KEY`, in
+`.env.local` on your computer and in your host's settings. The default model is `claude-opus-5-6`, which requires 30-day data retention; change it with `ANTHROPIC_MODEL`.
+If a request is declined by the model's safety checks, Anthropic's server-side fallback tries another Claude model.
 
-## Deploy on Vercel
+## Deploy to Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Push the repository to GitHub.
+2. At [vercel.com/new](https://vercel.com/new), import it. No build settings are needed.
+3. Add the variables from `.env.example`: the two Supabase values, `ANTHROPIC_API_KEY` if you have one, and `SESSION_SECRET`.
+4. Deploy, then add the site address to Supabase's URL Configuration.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+A deployment without Supabase stops with an error on purpose, because demo mode lets every visitor open the
+admin panel. To host the demo anyway, set `DEMO_MODE=true` and `SESSION_SECRET`. Hosted demo data is temporary and resets often.
+
+## Checks
+
+```bash
+npm run lint
+npm run typecheck
+npm test
+npm run build
+```
+
+`npm test` runs the SQL migrations on an in-memory PostgreSQL and checks row level security, status rules and
+notifications, along with the AI rules, duplicate detection, analytics and the demo store. Claude is tested against a local mock server.
+GitHub runs the same checks on every push.
+
+## How it works
+
+Next.js (App Router), React, TypeScript, Tailwind CSS, Supabase, Leaflet with OpenStreetMap, Recharts and the Anthropic SDK.
+
+| Path | Purpose |
+| --- | --- |
+| `app/(site)` | Public and citizen pages |
+| `app/admin` | Staff sign-in and admin panel |
+| `app/actions` | Server actions, each checking who is asking |
+| `lib/store` | One interface with two implementations: a local file and Supabase |
+| `lib/ai` | Claude, keyword rules and language detection |
+| `lib/analytics.ts`, `lib/duplicates.ts` | Figures, hotspots, insights and duplicate matching |
+| `supabase/migrations` | Tables, row level security, triggers and the catalogue |
+
+Access is checked twice: in every page and action, and again by row level security in the database. Photos are
+private to the citizen and staff. The public map shows titles and places but no descriptions, photos or names.
+
+## Limits
+
+- The interface is in English with Urdu labels for categories. Complaints can be written in either language.
+- Notifications appear inside the app; there is no email or SMS.
+- Rate limits are kept in memory per server. A busy deployment needs a shared limiter.
+- OpenStreetMap's free tiles suit light use only.

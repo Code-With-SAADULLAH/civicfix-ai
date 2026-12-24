@@ -4,6 +4,7 @@ import { startTransition, useActionState, useId, useState, type FormEvent } from
 import { LoaderCircle } from "lucide-react";
 import { updateComplaint, type ActionState } from "@/app/actions/admin";
 import { Alert } from "@/components/ui";
+import { useHydrated } from "@/components/ui/use-hydrated";
 import { PRIORITIES, PRIORITY_META, STATUS_META, TRANSITIONS, type Priority, type Status } from "@/lib/domain";
 
 type Current = {
@@ -30,6 +31,7 @@ export function UpdateForm(props: Props) {
 
 function Fields({ current, categories, departments, officers, pending, onSave }: Props & { pending: boolean; onSave: (data: FormData) => void }) {
   const id = useId();
+  const hydrated = useHydrated();
   const [status, setStatus] = useState(current.status);
   const [categoryId, setCategoryId] = useState(current.categoryId);
   const [departmentId, setDepartmentId] = useState(current.departmentId);
@@ -101,7 +103,7 @@ function Fields({ current, categories, departments, officers, pending, onSave }:
           <input type="checkbox" name="notePublic" className="size-5 accent-brand-700" />Send to the citizen
         </label>
       </div>
-      <button type="submit" disabled={pending} aria-busy={pending} className="btn-primary w-full">
+      <button type="submit" disabled={pending || !hydrated} aria-busy={pending} className="btn-primary w-full">
         {pending && <LoaderCircle aria-hidden className="size-4 animate-spin" />}Save changes
       </button>
     </form>

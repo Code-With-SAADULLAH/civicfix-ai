@@ -5,6 +5,7 @@ import { startTransition, useActionState, useId, type FormEvent } from "react";
 import { addOfficer, updateCategory, type ActionState } from "@/app/actions/admin";
 import { CategoryIcon } from "@/components/ui";
 import { SubmitButton } from "@/components/ui/submit-button";
+import { useHydrated } from "@/components/ui/use-hydrated";
 import { PRIORITIES, PRIORITY_META, type Category, type Department } from "@/lib/domain";
 
 function Message({ state }: { state: ActionState }) {
@@ -17,6 +18,7 @@ function Message({ state }: { state: ActionState }) {
 
 export function CategoryForm({ category: c, departments }: { category: Category; departments: Department[] }) {
   const id = useId();
+  const hydrated = useHydrated();
   const [state, action, pending] = useActionState<ActionState, FormData>(updateCategory.bind(null, c.id), {});
   // Submitted by hand: React would otherwise reset the fields to their old values.
   const submit = (e: FormEvent<HTMLFormElement>) => {
@@ -50,7 +52,7 @@ export function CategoryForm({ category: c, departments }: { category: Category;
         <label className="flex min-h-11 cursor-pointer items-center gap-2.5 text-[15px]">
           <input type="checkbox" name="isActive" defaultChecked={c.isActive} className="size-5 accent-brand-700" />In use
         </label>
-        <button type="submit" disabled={pending} aria-busy={pending} aria-label={`Save ${c.name}`} className="btn-outline">
+        <button type="submit" disabled={pending || !hydrated} aria-busy={pending} aria-label={`Save ${c.name}`} className="btn-outline">
           {pending && <LoaderCircle aria-hidden className="size-4 animate-spin" />}Save
         </button>
       </div>
