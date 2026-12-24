@@ -7,6 +7,7 @@ citizen follows it until it is fixed. The city is Lahore, Pakistan.
 Developed by **Saad Ullah**. Not an official government service.
 
 - **Live demo:** https://civicfix-ai-lemon.vercel.app (demo mode with invented data; do not enter real personal details)
+- **Source code:** https://github.com/Code-With-SAADULLAH/civicfix-ai
 - **Demo video:** [submission/demo-video.mp4](submission/demo-video.mp4)
 
 ![Home page](submission/screenshots/01-home.png)
@@ -42,6 +43,8 @@ They show demo mode with invented data. All of them are in [submission/screensho
 You need [Node.js](https://nodejs.org) 24.
 
 ```bash
+git clone https://github.com/Code-With-SAADULLAH/civicfix-ai.git
+cd civicfix-ai
 npm install
 npm run dev
 ```
