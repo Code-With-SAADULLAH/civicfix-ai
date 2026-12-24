@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useLayoutEffect, useState } from "react";
 import { logout } from "@/app/actions/auth";
 import { cx } from "@/components/ui";
+import { SessionForm } from "@/components/ui/session-form";
 import { SubmitButton } from "@/components/ui/submit-button";
 
 const LINKS = [
@@ -43,10 +44,10 @@ export function AdminNav({ name }: { name: string }) {
           <Link href="/" className="flex min-h-11 items-center gap-3 rounded-lg px-3 text-[15px] text-[#c5d8d1] hover:bg-white/10 hover:text-white">
             <ExternalLink aria-hidden className="size-5" />Public site
           </Link>
-          <form action={logout} className="mt-1 flex items-center justify-between gap-2 pl-3">
+          <SessionForm action={logout} className="mt-1 flex items-center justify-between gap-2 pl-3">
             <span className="min-w-0 truncate text-sm text-[#c5d8d1]">{name}</span>
             <SubmitButton className="btn px-3 text-white hover:bg-white/10">Sign out</SubmitButton>
-          </form>
+          </SessionForm>
         </div>
       </div>
     </>

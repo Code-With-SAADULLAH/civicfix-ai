@@ -4,6 +4,7 @@ import { Eye, EyeOff } from "lucide-react";
 import { useActionState, useId, useState } from "react";
 import type { AuthState } from "@/app/actions/auth";
 import { Alert } from "./ui";
+import { openFresh } from "./ui/session-form";
 import { SubmitButton } from "./ui/submit-button";
 
 type Field = { name: "fullName" | "email" | "phone" | "password"; label: string; type?: string; autoComplete: string; hint?: string; optional?: boolean };
@@ -17,7 +18,11 @@ const FIELDS: Record<string, Field> = {
 export function AuthForm({ mode, action, next, submitLabel }: {
   mode: "register" | "login"; action: (s: AuthState, f: FormData) => Promise<AuthState>; next?: string; submitLabel: string;
 }) {
-  const [state, formAction] = useActionState(action, {});
+  const [state, formAction] = useActionState(async (previous: AuthState, form: FormData) => {
+    const result = await action(previous, form);
+    if (result.goTo) await openFresh(result.goTo);
+    return result;
+  }, {});
   const [visible, setVisible] = useState(false);
   const id = useId();
   const fields = mode === "register" ? [FIELDS.fullName, FIELDS.email, FIELDS.phone] : [FIELDS.email];

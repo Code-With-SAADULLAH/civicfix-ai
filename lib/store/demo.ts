@@ -6,6 +6,7 @@ import { join } from "node:path";
 import { promisify } from "node:util";
 import { cookies } from "next/headers";
 import { DEPARTMENTS } from "../catalog";
+import { isPublicDemo } from "../config";
 import { UserError, type Complaint, type ComplaintEvent, type User } from "../domain";
 import { applyFilter } from "../filter";
 import { statusNotification } from "../notify";
@@ -232,7 +233,10 @@ export const demoStore: Store = {
 
   async getCitizen(id) {
     const user = db().users.find((u) => u.id === id);
-    return user ? { fullName: user.fullName, phone: user.phone, email: user.email } : null;
+    if (!user) return null;
+    // Accounts with a password were made by visitors; the built-in demo people have none.
+    if (isPublicDemo && user.passwordHash) return { fullName: "Demo visitor", phone: null, email: "hidden@demo.invalid" };
+    return { fullName: user.fullName, phone: user.phone, email: user.email };
   },
 
   async getImage(complaint) {

@@ -14,6 +14,8 @@ Done
 - [x] Admin panel: dashboard, complaints, detail, map, analytics, settings
 - [x] Browser test in demo mode: register, Urdu report with photo, assign, resolve, notifications, tracking, duplicates, access control, phone width
 - [x] Tests, lint, type check and production build
+- [x] Final polish: footer and author credit (Saad Ullah), full retest, screenshots and demo video in `submission/`
+- [x] Fixed: after signing in, "Report a problem" could show the sign-in page again. Signing in and out now loads the next page in full (`components/ui/session-form.tsx`)
 - [x] `.env.example`, README, GitHub Actions checks, Vercel instructions
 
 Next steps, in order (they need the owner's accounts; README explains each)

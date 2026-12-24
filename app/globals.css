@@ -31,6 +31,11 @@
   :root {
     color-scheme: light;
   }
+  /* In the admin panel, scroll anchoring moves a newly opened page down when its content replaces the skeleton. */
+  html:has(.admin-panel),
+  body:has(.admin-panel) {
+    overflow-anchor: none;
+  }
   body {
     background: var(--color-canvas);
     color: var(--color-ink);

@@ -10,6 +10,9 @@ export const supabaseConfig = url && key ? { url, key } : null;
 /** Demo mode keeps data in a local file. It is on whenever Supabase is not configured. */
 export const isDemoMode = !supabaseConfig;
 
+/** A demo on the open internet: any visitor can enter the admin panel, so personal details stay hidden there. */
+export const isPublicDemo = isDemoMode && process.env.DEMO_MODE === "true";
+
 /** Claude is used when a key is present; otherwise the built-in keyword engine answers. */
 export const hasClaude = Boolean(process.env.ANTHROPIC_API_KEY?.trim());
 

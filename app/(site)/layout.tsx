@@ -48,9 +48,12 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
             <Link href="/admin/login" className="block hover:text-white hover:underline">Staff sign-in</Link>
           </nav>
         </div>
-        <p className="page border-t border-white/10 py-5 text-sm">
-          A student project, not an official government service. In an emergency, call Rescue 1122.
-        </p>
+        <div className="border-t border-white/10">
+          <div className="page flex flex-col gap-3 py-6 text-sm md:flex-row md:items-center md:justify-between md:gap-8">
+            <p><span className="font-semibold text-white">CivicFix AI 2.0</span> <span aria-hidden>|</span> Developed by <span className="font-semibold text-white">Saad Ullah</span></p>
+            <p>Not an official government service. In an emergency, call <a href="tel:1122" className="font-semibold whitespace-nowrap text-white underline underline-offset-4">Rescue 1122</a>.</p>
+          </div>
+        </div>
       </footer>
     </>
   );

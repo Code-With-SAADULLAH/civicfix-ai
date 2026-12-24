@@ -1,10 +1,15 @@
-# CivicFix AI
+# CivicFix AI 2.0
 
 Citizens of a city report potholes, garbage, water and lighting problems in English, Urdu or Roman
 Urdu. AI suggests the category and priority, staff assign and resolve each complaint, and the
 citizen follows it until it is fixed. The city is Lahore, Pakistan.
 
-A student project, not an official government service.
+Developed by **Saad Ullah**. Not an official government service.
+
+- **Live demo:** not deployed yet
+- **Demo video:** [submission/demo-video.mp4](submission/demo-video.mp4)
+
+![Home page](submission/screenshots/01-home.png)
 
 ## Features
 
@@ -20,6 +25,18 @@ for categories, target times and crews.
 summary. It can also write insights from the analytics figures. Without an API key, keyword rules do the
 sorting and the interface says that the photo was not analysed. People always make the final decision.
 
+## Screenshots
+
+| Report with a suggested category | Track a complaint |
+| --- | --- |
+| ![Report form](submission/screenshots/04-report-ai-suggestion.png) | ![Tracking](submission/screenshots/07-track.png) |
+| **Admin dashboard** | **Complaint handling** |
+| ![Dashboard](submission/screenshots/08-admin-dashboard.png) | ![Complaint](submission/screenshots/10-admin-complaint.png) |
+| **City map with hotspots** | **Analytics** |
+| ![Map](submission/screenshots/11-admin-map.png) | ![Analytics](submission/screenshots/12-admin-analytics.png) |
+
+They show demo mode with invented data. All of them are in [submission/screenshots](submission/screenshots).
+
 ## Run it
 
 You need [Node.js](https://nodejs.org) 24.
@@ -32,6 +49,18 @@ npm run dev
 Open http://localhost:3000. With no settings, the app runs in **demo mode**: invented sample complaints
 stored in the local `.data` folder, and one-click entry as a demo citizen or administrator.
 To start the demo again from scratch, stop the server and delete `.data`.
+
+## Environment variables
+
+None are needed for the local demo. For the rest, copy `.env.example` to `.env.local`, which Git ignores.
+
+| Variable | Needed for |
+| --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Real accounts, database and photo storage |
+| `ANTHROPIC_API_KEY` | Claude: photo analysis and written insights |
+| `ANTHROPIC_MODEL` | Optional: another Claude model |
+| `SESSION_SECRET` | Any hosted copy: signs demo sessions and AI drafts |
+| `DEMO_MODE` | `true` to host the demo without Supabase |
 
 ## Connect Supabase
 
@@ -62,7 +91,8 @@ If a request is declined by the model's safety checks, Anthropic's server-side f
 4. Deploy, then add the site address to Supabase's URL Configuration.
 
 A deployment without Supabase stops with an error on purpose, because demo mode lets every visitor open the
-admin panel. To host the demo anyway, set `DEMO_MODE=true` and `SESSION_SECRET`. Hosted demo data is temporary and resets often.
+admin panel. To host the demo anyway, set `DEMO_MODE=true` and `SESSION_SECRET`. Hosted demo data is temporary and resets often, and
+the contact details of people who register there are hidden from the admin panel.
 
 ## Checks
 
@@ -96,7 +126,12 @@ private to the citizen and staff. The public map shows titles and places but no 
 
 ## Limits
 
+- Live Supabase and live Claude have not been tested yet: the SQL runs in the tests on an in-memory PostgreSQL, and Claude is a mock server there.
 - The interface is in English with Urdu labels for categories. Complaints can be written in either language.
 - Notifications appear inside the app; there is no email or SMS.
 - Rate limits are kept in memory per server. A busy deployment needs a shared limiter.
 - OpenStreetMap's free tiles suit light use only.
+
+## Author
+
+Saad Ullah

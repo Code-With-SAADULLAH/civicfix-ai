@@ -9,6 +9,8 @@ const nastaliq = Noto_Nastaliq_Urdu({ variable: "--font-nastaliq", subsets: ["ar
 
 export const metadata: Metadata = {
   title: { default: "CivicFix AI", template: "%s · CivicFix AI" },
+  authors: [{ name: "Saad Ullah" }],
+  creator: "Saad Ullah",
   description: `Report potholes, garbage, water and lighting problems in ${CITY.name} in English or Urdu, and follow each complaint until it is fixed.`,
 };
 

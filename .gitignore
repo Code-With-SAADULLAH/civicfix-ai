@@ -45,3 +45,6 @@ next-env.d.ts
 
 # keep the env template in git
 !.env.example
+
+# final package and video, rebuilt from the source
+/submission/*.zip

@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useLayoutEffect, useState } from "react";
 import { logout } from "@/app/actions/auth";
 import { cx } from "./ui";
+import { SessionForm } from "./ui/session-form";
 import { SubmitButton } from "./ui/submit-button";
 
 type Props = { user: { name: string; isAdmin: boolean; unread: number } | null };
@@ -50,10 +51,10 @@ export function SiteNav({ user }: Props) {
   );
 
   const account = user ? (
-    <form action={logout} className="flex items-center gap-1">
+    <SessionForm action={logout} className="flex items-center gap-1">
       <span className="max-w-40 truncate px-2 text-sm text-muted">{user.name}</span>
       <SubmitButton className="btn-ghost">Sign out</SubmitButton>
-    </form>
+    </SessionForm>
   ) : (
     <Link href="/login" className="btn-ghost">Sign in</Link>
   );

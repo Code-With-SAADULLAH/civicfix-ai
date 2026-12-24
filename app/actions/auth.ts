@@ -1,7 +1,6 @@
 "use server";
 
 import { headers } from "next/headers";
-import { redirect } from "next/navigation";
 import { z } from "zod";
 import { isDemoMode } from "@/lib/config";
 import { store } from "@/lib/data";
@@ -13,6 +12,8 @@ import { enterDemo } from "@/lib/store/demo";
 export type AuthState = {
   error?: string;
   notice?: string;
+  /** Signed in: the page to open next. */
+  goTo?: string;
   fields?: Partial<Record<"fullName" | "email" | "phone" | "password", string>>;
   values?: { fullName?: string; email?: string; phone?: string };
 };
@@ -61,7 +62,7 @@ export async function register(_state: AuthState, form: FormData): Promise<AuthS
   } catch (error) {
     return { error: messageOf(error), values };
   }
-  redirect(safePath(form.get("next"), "/complaints"));
+  return { goTo: safePath(form.get("next"), "/complaints") };
 }
 
 export async function login(_state: AuthState, form: FormData): Promise<AuthState> {
@@ -75,7 +76,7 @@ export async function login(_state: AuthState, form: FormData): Promise<AuthStat
   } catch (error) {
     return { error: messageOf(error), values };
   }
-  redirect(safePath(form.get("next"), role === "admin" ? "/admin" : "/complaints"));
+  return { goTo: safePath(form.get("next"), role === "admin" ? "/admin" : "/complaints") };
 }
 
 export async function adminLogin(_state: AuthState, form: FormData): Promise<AuthState> {
@@ -92,16 +93,16 @@ export async function adminLogin(_state: AuthState, form: FormData): Promise<Aut
   } catch (error) {
     return { error: messageOf(error), values };
   }
-  redirect("/admin");
+  return { goTo: "/admin" };
 }
 
 export async function logout() {
   await store.signOut();
-  redirect("/");
+  return "/";
 }
 
 export async function enterDemoAs(role: "citizen" | "admin") {
   if (!isDemoMode) throw new Error("Demo sign-in is not available.");
   await enterDemo(role === "admin" ? "admin" : "citizen");
-  redirect(role === "admin" ? "/admin" : "/complaints");
+  return role === "admin" ? "/admin" : "/complaints";
 }
