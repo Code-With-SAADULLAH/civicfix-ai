@@ -16,6 +16,7 @@ Done
 - [x] Tests, lint, type check and production build
 - [x] Final polish: footer and author credit (Saad Ullah), full retest, screenshots and demo video in `submission/`
 - [x] Fixed: after signing in, "Report a problem" could show the sign-in page again. Signing in and out now loads the next page in full (`components/ui/session-form.tsx`)
+- [x] Hosted demo on Vercel: https://civicfix-ai-lemon.vercel.app (project `civicfix-ai`, `DEMO_MODE=true`). Redeploy with `npx vercel@latest deploy --prod`
 - [x] `.env.example`, README, GitHub Actions checks, Vercel instructions
 
 Next steps, in order (they need the owner's accounts; README explains each)
@@ -23,12 +24,12 @@ Next steps, in order (they need the owner's accounts; README explains each)
 2. Create the Supabase project, run both migrations, fill in `.env.local`.
 3. Repeat the browser test against live Supabase, including photo upload and email confirmation.
 4. Add a Claude key and try real photos and the "Ask Claude" button on Analytics.
-5. Import the repository in Vercel and add the same variables.
+5. Add the Supabase and Claude variables to the Vercel project, remove `DEMO_MODE`, and redeploy. This also makes hosted data permanent.
 
 Needs the owner's accounts (the app runs in demo mode without them)
 - [ ] Live Supabase project: run both files in `supabase/migrations`, then promote one user to admin
 - [ ] Live Claude key: photo analysis has only been tested against a local mock server
-- [ ] GitHub repository and Vercel project
+- [ ] GitHub repository
 
 ## Technologies
 

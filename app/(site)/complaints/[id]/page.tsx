@@ -7,7 +7,7 @@ import { ComplaintMap } from "@/components/maps/complaint-map";
 import { Timeline } from "@/components/timeline";
 import { Alert, CitizenText, ListSkeleton, StatusBadge } from "@/components/ui";
 import { areaName } from "@/lib/city";
-import { getCatalog, getVisibleComplaint, requireUser, store } from "@/lib/data";
+import { getCatalog, getVisibleComplaint, photoSrc, requireUser, store } from "@/lib/data";
 import { isOpen, STATUS_META } from "@/lib/domain";
 import { formatDate } from "@/lib/format";
 
@@ -18,6 +18,7 @@ async function Detail({ params, searchParams }: PageProps<"/complaints/[id]">) {
   const user = await requireUser(`/complaints/${id}`);
   const c = await getVisibleComplaint(user, id);
   if (!c) notFound();
+  const photo = await photoSrc(c);
   const [events, { category, department }] = await Promise.all([store.listEvents(c.id, false), getCatalog()]);
   return (
     <>
@@ -37,9 +38,9 @@ async function Detail({ params, searchParams }: PageProps<"/complaints/[id]">) {
           <section className="card p-6">
             <h2 className="text-lg font-semibold">What you reported</h2>
             <p className="mt-3 whitespace-pre-line"><CitizenText className="w-full">{c.description}</CitizenText></p>
-            {c.hasImage && (
+            {photo && (
               // eslint-disable-next-line @next/next/no-img-element -- private photo, served per user, must not enter the image cache
-              <img src={`/api/complaints/${c.id}/image`} alt="Photo attached to the complaint" className="mt-5 max-h-[28rem] w-full rounded-lg bg-canvas object-contain" />
+              <img src={photo} alt="Photo attached to the complaint" className="mt-5 max-h-[28rem] w-full rounded-lg bg-canvas object-contain" />
             )}
             <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-line pt-5 text-[15px] sm:grid-cols-3">
               {[

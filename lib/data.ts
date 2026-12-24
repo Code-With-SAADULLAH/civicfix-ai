@@ -2,7 +2,7 @@ import "server-only";
 import { io } from "next/cache";
 import { redirect } from "next/navigation";
 import { cache } from "react";
-import { assertConfigured, isDemoMode } from "./config";
+import { assertConfigured, isDemoMode, isPublicDemo } from "./config";
 import type { Complaint, User } from "./domain";
 import { demoStore } from "./store/demo";
 import { supabaseStore } from "./store/supabase";
@@ -36,6 +36,18 @@ export async function getVisibleComplaint(user: User, id: string): Promise<Compl
   if (!isUuid(id)) return null;
   const complaint = await store.getComplaint(id);
   return complaint && (user.role === "admin" || complaint.citizenId === user.id) ? complaint : null;
+}
+
+/**
+ * Where to load a complaint's photo from. Call it only after getVisibleComplaint or requireAdmin.
+ * On Vercel the image route is a separate function that cannot see the hosted demo's temporary files, so there
+ * the page carries the photo itself.
+ */
+export async function photoSrc(complaint: Complaint): Promise<string | null> {
+  if (!complaint.hasImage) return null;
+  if (!isPublicDemo) return `/api/complaints/${complaint.id}/image`;
+  const image = await store.getImage(complaint);
+  return image && "bytes" in image ? `data:${image.type};base64,${image.bytes.toString("base64")}` : null;
 }
 
 /** Categories, departments and lookups by id, read once per request. */

@@ -10,7 +10,7 @@ import { Timeline } from "@/components/timeline";
 import { Alert, CitizenText, ListSkeleton, PriorityLabel, StatusBadge } from "@/components/ui";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { areaName } from "@/lib/city";
-import { getCatalog, getVisibleComplaint, requireAdmin, store } from "@/lib/data";
+import { getCatalog, getVisibleComplaint, photoSrc, requireAdmin, store } from "@/lib/data";
 import { PRIORITY_META, STATUS_META, type Complaint, type Language } from "@/lib/domain";
 import { findDuplicates } from "@/lib/duplicates";
 import { isOverdue, recentSince } from "@/lib/filter";
@@ -25,6 +25,7 @@ async function Detail({ params }: Pick<PageProps<"/admin/complaints/[id]">, "par
   const user = await requireAdmin();
   const c = await getVisibleComplaint(user, (await params).id);
   if (!c) notFound();
+  const photo = await photoSrc(c);
   const [events, catalog, officers, citizen, recent, original] = await Promise.all([
     store.listEvents(c.id, true), getCatalog(), store.listOfficers(), store.getCitizen(c.citizenId),
     store.listAll(recentSince(45)), c.duplicateOf ? store.getComplaint(c.duplicateOf) : null,
@@ -94,9 +95,9 @@ async function Detail({ params }: Pick<PageProps<"/admin/complaints/[id]">, "par
           <section className="card p-6">
             <h2 className="text-lg font-semibold">Report</h2>
             <p className="mt-3 whitespace-pre-line"><CitizenText className="w-full">{c.description}</CitizenText></p>
-            {c.hasImage && (
+            {photo && (
               // eslint-disable-next-line @next/next/no-img-element -- private photo, served per user, must not enter the image cache
-              <img src={`/api/complaints/${c.id}/image`} alt="Photo attached to the complaint" className="mt-5 max-h-[28rem] w-full rounded-lg bg-canvas object-contain" />
+              <img src={photo} alt="Photo attached to the complaint" className="mt-5 max-h-[28rem] w-full rounded-lg bg-canvas object-contain" />
             )}
             <h3 className="mt-6 border-t border-line pt-5 font-semibold">Reported by</h3>
             {citizen ? (

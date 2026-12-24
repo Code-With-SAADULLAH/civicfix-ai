@@ -6,7 +6,7 @@ citizen follows it until it is fixed. The city is Lahore, Pakistan.
 
 Developed by **Saad Ullah**. Not an official government service.
 
-- **Live demo:** not deployed yet
+- **Live demo:** https://civicfix-ai-lemon.vercel.app (demo mode with invented data; do not enter real personal details)
 - **Demo video:** [submission/demo-video.mp4](submission/demo-video.mp4)
 
 ![Home page](submission/screenshots/01-home.png)
@@ -91,8 +91,9 @@ If a request is declined by the model's safety checks, Anthropic's server-side f
 4. Deploy, then add the site address to Supabase's URL Configuration.
 
 A deployment without Supabase stops with an error on purpose, because demo mode lets every visitor open the
-admin panel. To host the demo anyway, set `DEMO_MODE=true` and `SESSION_SECRET`. Hosted demo data is temporary and resets often, and
-the contact details of people who register there are hidden from the admin panel.
+admin panel. To host the demo anyway, set `DEMO_MODE=true` and `SESSION_SECRET`. Hosted demo data is temporary and resets often, because
+Vercel can run several copies of the app that do not share it: a new account or report can disappear, and busy times make that more likely. Connect Supabase for lasting data.
+In the hosted demo, the contact details of people who register there are hidden from the admin panel.
 
 ## Checks
 
