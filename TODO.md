@@ -29,7 +29,7 @@ Next steps, in order (they need the owner's accounts; README explains each)
 Needs the owner's accounts (the app runs in demo mode without them)
 - [ ] Live Supabase project: run both files in `supabase/migrations`, then promote one user to admin
 - [ ] Live Claude key: photo analysis has only been tested against a local mock server
-- [ ] GitHub repository
+- [ ] GitHub repository (optional; the owner chose to skip it for the submission)
 
 ## Technologies
 

@@ -9,7 +9,6 @@ Developed by **Saad Ullah**
 | Full documentation and setup | [README.md](../README.md) in the project folder |
 | Database scripts | `supabase/migrations` |
 | Live site | https://civicfix-ai-lemon.vercel.app |
-| GitHub repository | Not published yet |
 
 ## Run it
 
