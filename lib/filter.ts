@@ -29,3 +29,5 @@ export function applyFilter(rows: Complaint[], f: ComplaintFilter, now = Date.no
   };
   return items.sort(order[f.sort ?? "newest"]);
 }
+
+export const recentSince = (days: number) => new Date(Date.now() - days * 86_400_000);

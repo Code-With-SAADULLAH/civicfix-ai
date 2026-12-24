@@ -237,3 +237,14 @@ export function ruleInsights(s: Stats): Insight[] {
   }
   return out.slice(0, 5);
 }
+
+/** How many complaints wait for a decision, are being worked on, are resolved or were closed. */
+export function stages(rows: Complaint[]) {
+  const of = (...statuses: Status[]) => rows.filter((c) => statuses.includes(c.status)).length;
+  return {
+    waiting: of("submitted", "in_review"),
+    active: of("assigned", "in_progress"),
+    resolved: of("resolved"),
+    closed: of("rejected"),
+  };
+}
