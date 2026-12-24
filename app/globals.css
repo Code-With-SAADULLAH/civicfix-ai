@@ -1,26 +1,122 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-brand-950: #002b25;
+  --color-brand-900: #00463c;
+  --color-brand-800: #005a4c;
+  --color-brand-700: #006f5c;
+  --color-brand-600: #0a7d63;
+  --color-brand-100: #d5ebe2;
+  --color-brand-50: #edf6f2;
+  --color-lime-soft: #e6f5c8;
+  --color-coral: #ff6f59;
+  --color-coral-soft: #ffe9e4;
+
+  --color-ink: #14211e;
+  --color-muted: #586762;
+  --color-line: #dde4e1;
+  --color-canvas: #f5f7f6;
+
+  /* Chart and map series. Validated for colour-blind separation in every pairing. */
+  --color-open: #f47230;
+  --color-active: #257de0;
+  --color-done: #00b894;
+
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-inter-tight), var(--font-inter), system-ui, sans-serif;
+  --font-urdu: var(--font-nastaliq), "Jameel Noori Nastaleeq", "Urdu Typesetting", serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    color-scheme: light;
+  }
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+  button:not(:disabled),
+  summary,
+  label[for] {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-active);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--color-lime-soft);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 py-2 text-[15px] font-semibold whitespace-nowrap transition-colors disabled:cursor-not-allowed disabled:opacity-60;
+}
+@utility btn-primary {
+  @apply btn bg-brand-900 text-white hover:bg-brand-700;
+}
+@utility btn-accent {
+  @apply btn bg-coral text-ink hover:bg-[#ff8876];
+}
+@utility btn-outline {
+  @apply btn border border-line bg-white text-ink hover:border-brand-700 hover:bg-brand-50;
+}
+@utility btn-ghost {
+  @apply btn text-brand-900 hover:bg-brand-50;
+}
+@utility card {
+  @apply rounded-xl border border-line bg-white;
+}
+@utility input {
+  @apply block min-h-11 w-full rounded-lg border border-[#b9c5c0] bg-white px-3 py-2 text-base text-ink placeholder:text-[#7a8883] hover:border-brand-700 focus:border-active focus:outline-2 focus:outline-offset-0 focus:outline-active aria-invalid:border-[#c2321f];
+}
+@utility label {
+  @apply mb-1.5 block text-sm font-semibold text-ink;
+}
+@utility hint {
+  @apply mt-1.5 text-sm text-muted;
+}
+@utility link {
+  @apply font-semibold text-brand-700 underline decoration-brand-100 decoration-2 underline-offset-4 hover:decoration-brand-700;
+}
+@utility urdu {
+  font-family: var(--font-urdu);
+  line-height: 2.1;
+}
+@utility page {
+  @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+}
+
+/* Leaflet sets its own font and sits above page overlays by default. */
+.leaflet-container {
+  font: inherit !important;
+  z-index: 0;
+  background: #dfe8e4 !important;
+}
+.leaflet-popup-content {
+  margin: 12px 16px !important;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.leaflet-popup-content a {
+  color: var(--color-brand-700) !important;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
