@@ -16,7 +16,7 @@ Done
 - [x] Tests, lint, type check and production build
 - [x] Final polish: footer and author credit (Saad Ullah), full retest, screenshots and demo video in `submission/`
 - [x] Fixed: after signing in, "Report a problem" could show the sign-in page again. Signing in and out now loads the next page in full (`components/ui/session-form.tsx`)
-- [x] Hosted demo on Vercel: https://civicfix-ai-lemon.vercel.app (project `civicfix-ai`, `DEMO_MODE=true`). Redeploy with `npx vercel@latest deploy --prod`
+- [x] Hosted demo on Vercel: https://civicfix-ai-lemon.vercel.app (project `civicfix-ai`, `DEMO_MODE=true`). Every push to `main` on GitHub deploys it automatically
 - [x] `.env.example`, README, GitHub Actions checks, Vercel instructions
 
 Next steps, in order (they need the owner's accounts; README explains each)

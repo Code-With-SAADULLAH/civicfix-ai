@@ -93,6 +93,9 @@ If a request is declined by the model's safety checks, Anthropic's server-side f
 3. Add the variables from `.env.example`: the two Supabase values, `ANTHROPIC_API_KEY` if you have one, and `SESSION_SECRET`.
 4. Deploy, then add the site address to Supabase's URL Configuration.
 
+After that, every push to `main` updates the live site automatically. Other branches get a preview, which needs the
+same variables set for Vercel's Preview environment.
+
 A deployment without Supabase stops with an error on purpose, because demo mode lets every visitor open the
 admin panel. To host the demo anyway, set `DEMO_MODE=true` and `SESSION_SECRET`. Hosted demo data is temporary and resets often, because
 Vercel can run several copies of the app that do not share it: a new account or report can disappear, and busy times make that more likely. Connect Supabase for lasting data.
