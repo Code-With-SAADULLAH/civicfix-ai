@@ -3,7 +3,7 @@ import { cx } from "@/components/ui";
 
 export function DataTable({ head, rows }: { head: string[]; rows: (string | number)[][] }) {
   return (
-    <div className="overflow-x-auto">
+    <div role="region" aria-label={`Table: ${head.join(", ")}`} tabIndex={0} className="overflow-x-auto">
       <table className="w-full text-left text-[15px]">
         <thead>
           <tr className="border-b border-line text-sm text-muted">
@@ -36,7 +36,7 @@ export function ChartCard({ title, note, table, children, className }: {
       <div className="mt-5">{children}</div>
       {table && (
         <details className="mt-4 border-t border-line pt-3">
-          <summary className="min-h-8 text-sm font-semibold text-brand-700">Show as a table</summary>
+          <summary className="min-h-8 text-sm font-semibold text-teal-700">Show as a table</summary>
           <div className="mt-2"><DataTable {...table} /></div>
         </details>
       )}

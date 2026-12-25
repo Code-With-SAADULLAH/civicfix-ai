@@ -24,7 +24,7 @@ export function Insights({ computed, period, area, hasClaude }: { computed: Insi
           <h2 className="text-lg font-semibold">Insights</h2>
           <p className="mt-1 text-sm text-muted">
             {written ? "Written by Claude from the figures on this page. Check them before acting." : "Computed from the figures on this page."}
-            {!hasClaude && " Add a Claude API key to get AI-written insights."}
+            {!hasClaude && " Written insights from Claude are available once an API key is added."}
           </p>
         </div>
         {hasClaude && (
@@ -39,7 +39,7 @@ export function Insights({ computed, period, area, hasClaude }: { computed: Insi
           <li key={i.title}>
             <h3 className="font-semibold">{i.title}</h3>
             <p className="mt-1 text-[15px] text-muted">{i.detail}</p>
-            <p className="mt-1.5 text-[15px] font-medium text-brand-800">{i.action}</p>
+            <p className="mt-1.5 text-[15px] font-medium text-navy-800">{i.action}</p>
           </li>
         ))}
       </ul>

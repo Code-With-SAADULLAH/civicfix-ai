@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Form from "next/form";
 import Link from "next/link";
 import { Suspense } from "react";
+import { SampleTag } from "@/components/demo-banner";
 import { ComplaintMap } from "@/components/maps/complaint-map";
 import { PageTitle, Skeleton } from "@/components/ui";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { AREAS, areaName, CITY } from "@/lib/city";
-import { getCatalog, store } from "@/lib/data";
+import { getCatalog, getPublicComplaints } from "@/lib/data";
 import { isOpen } from "@/lib/domain";
 import { toMapData } from "@/lib/public-map";
 
@@ -16,7 +17,7 @@ async function Results({ searchParams }: Pick<PageProps<"/map">, "searchParams">
   const params = await searchParams;
   const pick = (k: string) => (typeof params[k] === "string" ? (params[k] as string) : "");
   const [category, area, status] = [pick("category"), pick("area"), pick("status")];
-  const [all, { categories }] = await Promise.all([store.listPublic(), getCatalog()]);
+  const [all, { categories }] = await Promise.all([getPublicComplaints(), getCatalog()]);
   const rows = all.filter(
     (c) =>
       (!category || c.categoryId === category) &&
@@ -26,7 +27,7 @@ async function Results({ searchParams }: Pick<PageProps<"/map">, "searchParams">
   const { points, hotspots } = await toMapData(rows);
   return (
     <>
-      <Form action="/map" key={`${category}|${area}|${status}`} className="mt-6 flex flex-wrap items-end gap-3">
+      <Form action="/map" key={`${category}|${area}|${status}`} className="card mt-6 flex flex-wrap items-end gap-3 p-4">
         <div className="min-w-44 flex-1 sm:flex-none">
           <label htmlFor="m-category" className="label">Category</label>
           <select id="m-category" name="category" defaultValue={category} className="input">
@@ -57,7 +58,7 @@ async function Results({ searchParams }: Pick<PageProps<"/map">, "searchParams">
         {area && ` in ${areaName(area)}`}
         {hotspots.length > 0 && `, with ${hotspots.length} hotspot${hotspots.length === 1 ? "" : "s"} where reports cluster`}
       </p>
-      <ComplaintMap points={points} hotspots={hotspots} label="Complaints across the city" className="h-[60vh] min-h-96" />
+      <ComplaintMap points={points} hotspots={hotspots} list label="Complaints across the city" className="h-[62vh] min-h-96" />
     </>
   );
 }
@@ -65,7 +66,7 @@ async function Results({ searchParams }: Pick<PageProps<"/map">, "searchParams">
 export default function MapPage({ searchParams }: PageProps<"/map">) {
   return (
     <div className="page pt-10">
-      <PageTitle title="City map">
+      <PageTitle title={<span className="flex flex-wrap items-center gap-3">{CITY.name} city map <SampleTag /></span>}>
         What people have reported, and what has been fixed. Personal details are never shown here.
       </PageTitle>
       <Suspense fallback={<Skeleton className="mt-6 h-[70vh]" />}><Results searchParams={searchParams} /></Suspense>

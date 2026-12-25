@@ -1,29 +1,29 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand-950: #002b25;
-  --color-brand-900: #00463c;
-  --color-brand-800: #005a4c;
-  --color-brand-700: #006f5c;
-  --color-brand-600: #0a7d63;
-  --color-brand-100: #d5ebe2;
-  --color-brand-50: #edf6f2;
-  --color-lime-soft: #e6f5c8;
-  --color-coral: #ff6f59;
-  --color-coral-soft: #ffe9e4;
+  /* Navy carries structure, teal carries action. Amber is reserved for waiting, red for urgent. */
+  --color-navy-950: #0a1a30;
+  --color-navy-900: #10284a;
+  --color-navy-800: #1b3a66;
+  --color-teal-700: #0f6e64;
+  --color-teal-600: #0f857a;
+  --color-teal-400: #45b8ab;
+  --color-teal-200: #a5ddd6;
+  --color-teal-100: #d3ece9;
+  --color-teal-50: #eef8f6;
+  --color-danger: #b42318;
 
-  --color-ink: #14211e;
-  --color-muted: #586762;
-  --color-line: #dde4e1;
-  --color-canvas: #f5f7f6;
+  --color-ink: #0f1c2e;
+  --color-muted: #526077;
+  --color-line: #dae1ea;
+  --color-canvas: #f4f6f9;
 
   /* Chart and map series. Validated for colour-blind separation in every pairing. */
-  --color-open: #f47230;
-  --color-active: #257de0;
-  --color-done: #00b894;
+  --color-open: #d97f06;
+  --color-active: #2f6fd0;
+  --color-done: #0f9f84;
 
-  --font-sans: var(--font-inter), system-ui, sans-serif;
-  --font-display: var(--font-inter-tight), var(--font-inter), system-ui, sans-serif;
+  --font-sans: var(--font-public-sans), system-ui, sans-serif;
   --font-urdu: var(--font-nastaliq), "Jameel Noori Nastaleeq", "Urdu Typesetting", serif;
 }
 
@@ -44,7 +44,6 @@
   h1,
   h2,
   h3 {
-    font-family: var(--font-display);
     text-wrap: balance;
   }
   button:not(:disabled),
@@ -57,30 +56,30 @@
     outline-offset: 2px;
   }
   ::selection {
-    background: var(--color-lime-soft);
+    background: var(--color-teal-200);
   }
 }
 
 @utility btn {
-  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 py-2 text-[15px] font-semibold whitespace-nowrap transition-colors disabled:cursor-not-allowed disabled:opacity-60;
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-4 py-2 text-[15px] font-semibold whitespace-nowrap transition-colors disabled:cursor-not-allowed disabled:opacity-60;
 }
 @utility btn-primary {
-  @apply btn bg-brand-900 text-white hover:bg-brand-700;
+  @apply btn bg-teal-700 text-white hover:bg-[#0b5850];
 }
 @utility btn-accent {
-  @apply btn bg-coral text-ink hover:bg-[#ff8876];
+  @apply btn bg-teal-400 text-navy-950 hover:bg-teal-200;
 }
 @utility btn-outline {
-  @apply btn border border-line bg-white text-ink hover:border-brand-700 hover:bg-brand-50;
+  @apply btn border border-line bg-white text-ink hover:border-navy-800 hover:bg-canvas;
 }
 @utility btn-ghost {
-  @apply btn text-brand-900 hover:bg-brand-50;
+  @apply btn text-navy-900 hover:bg-canvas;
 }
 @utility card {
-  @apply rounded-xl border border-line bg-white;
+  @apply rounded-lg border border-line bg-white;
 }
 @utility input {
-  @apply block min-h-11 w-full rounded-lg border border-[#b9c5c0] bg-white px-3 py-2 text-base text-ink placeholder:text-[#7a8883] hover:border-brand-700 focus:border-active focus:outline-2 focus:outline-offset-0 focus:outline-active aria-invalid:border-[#c2321f];
+  @apply block min-h-11 w-full rounded-md border border-[#b4bfce] bg-white px-3 py-2 text-base text-ink placeholder:text-[#6f7d92] hover:border-navy-800 focus:border-active focus:outline-2 focus:outline-offset-0 focus:outline-active aria-invalid:border-[#b42318];
 }
 @utility label {
   @apply mb-1.5 block text-sm font-semibold text-ink;
@@ -89,29 +88,42 @@
   @apply mt-1.5 text-sm text-muted;
 }
 @utility link {
-  @apply font-semibold text-brand-700 underline decoration-brand-100 decoration-2 underline-offset-4 hover:decoration-brand-700;
+  @apply font-semibold text-teal-700 underline decoration-teal-100 decoration-2 underline-offset-4 hover:decoration-teal-700;
 }
 @utility urdu {
   font-family: var(--font-urdu);
   line-height: 2.1;
 }
 @utility page {
-  @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+  @apply mx-auto w-full max-w-7xl px-4 sm:px-6;
 }
 
 /* Leaflet sets its own font and sits above page overlays by default. */
 .leaflet-container {
   font: inherit !important;
   z-index: 0;
-  background: #dfe8e4 !important;
+  background: #e3e9f0 !important;
 }
 .leaflet-popup-content {
   margin: 12px 16px !important;
   font-size: 14px;
   line-height: 1.45;
 }
+.leaflet-popup-content-wrapper {
+  border-radius: 8px !important;
+}
+.leaflet-marker-icon.hotspot-count {
+  text-align: center;
+  line-height: 24px;
+  border-radius: 999px;
+  background: var(--color-danger);
+  color: #fff;
+  font-weight: 700;
+  font-size: 13px;
+  border: 2px solid #fff;
+}
 .leaflet-popup-content a {
-  color: var(--color-brand-700) !important;
+  color: var(--color-teal-700) !important;
   font-weight: 600;
 }
 

@@ -21,7 +21,7 @@ export const STATUS_META: Record<Status, { label: string; labelUr: string; citiz
     citizen: "We have received your complaint. It is waiting for review.",
   },
   in_review: {
-    label: "In review",
+    label: "Under review",
     labelUr: "زیرِ جائزہ",
     citizen: "The municipal team is checking the details.",
   },

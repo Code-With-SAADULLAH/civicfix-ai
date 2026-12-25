@@ -20,7 +20,7 @@ async function FormLoader() {
 
 export default function ReportPage() {
   return (
-    <div className="mx-auto w-full max-w-3xl px-4 pt-10 sm:px-6">
+    <div className="page pt-10">
       <PageTitle title="Report a problem">Write in English, Urdu or Roman Urdu. It takes about two minutes.</PageTitle>
       <Suspense fallback={<Skeleton className="mt-8 h-[40rem]" />}><FormLoader /></Suspense>
     </div>

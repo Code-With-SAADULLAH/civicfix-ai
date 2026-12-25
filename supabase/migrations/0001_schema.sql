@@ -1,4 +1,4 @@
--- CivicFix AI 2.0: schema, business rules and row level security.
+-- CivicFix: schema, business rules and row level security.
 -- Run this file first, then 0002_catalog.sql, in the Supabase SQL editor.
 
 create type public.user_role as enum ('citizen', 'admin');
@@ -238,7 +238,7 @@ begin
     select new.citizen_id, new.id, new.reference || ': ' || m.label, m.body
     from (values
       ('submitted', 'Submitted', 'We have received your complaint. It is waiting for review.'),
-      ('in_review', 'In review', 'The municipal team is checking the details.'),
+      ('in_review', 'Under review', 'The municipal team is checking the details.'),
       ('assigned', 'Assigned', 'Your complaint has been assigned to the responsible department.'),
       ('in_progress', 'In progress', 'A field team is working on it.'),
       ('resolved', 'Resolved', 'The department has marked this problem as fixed.'),

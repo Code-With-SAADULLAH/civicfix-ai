@@ -53,7 +53,7 @@ export function LocationPicker({ value, onChange }: { value: Location | null; on
         className: "",
         iconSize: [34, 42],
         iconAnchor: [17, 40],
-        html: '<svg viewBox="0 0 34 42" width="34" height="42"><path d="M17 1C8.200 1 1 8 1 16.700 1 28.500 17 41 17 41s16-12.500 16-24.300C33 8 25.800 1 17 1Z" fill="#ff6f59" stroke="#fff" stroke-width="2"/><circle cx="17" cy="16.500" r="5.500" fill="#14211e"/></svg>',
+        html: '<svg viewBox="0 0 34 42" width="34" height="42"><path d="M17 1C8.200 1 1 8 1 16.700 1 28.500 17 41 17 41s16-12.500 16-24.300C33 8 25.800 1 17 1Z" fill="#0f857a" stroke="#fff" stroke-width="2"/><circle cx="17" cy="16.500" r="5.500" fill="#ffffff"/></svg>',
       });
       marker.current = L.marker([value.lat, value.lng], { icon, draggable: true, title: "Problem location", alt: "Problem location" }).addTo(map);
       marker.current.on("dragend", () => pick.current(marker.current!.getLatLng()));
@@ -104,7 +104,7 @@ export function LocationPicker({ value, onChange }: { value: Location | null; on
         </div>
       </div>
       <div ref={element} role="region" aria-label="Map for choosing the problem location" className="isolate h-80 overflow-hidden rounded-lg border border-line" />
-      <p role="status" className={`mt-2 text-sm ${message ? "font-medium text-[#9b2415]" : "text-muted"}`}>
+      <p role="status" className={`mt-2 text-sm ${message ? "font-medium text-danger" : "text-muted"}`}>
         {message ?? (value ? `Pin set near ${nearestArea(value.lat, value.lng).name}. Drag it to the exact spot.` : "Tap the map where the problem is.")}
       </p>
     </div>

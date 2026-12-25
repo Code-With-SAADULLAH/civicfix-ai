@@ -44,7 +44,7 @@ export function AuthForm({ mode, action, next, submitLabel }: {
               id={`${id}-${f.name}`} name={f.name} type={f.type ?? "text"} autoComplete={f.autoComplete} className="input"
               defaultValue={state.values?.[f.name as "email"] ?? ""} aria-invalid={Boolean(error)} aria-describedby={`${id}-${f.name}-d`}
             />
-            <p id={`${id}-${f.name}-d`} className={error ? "mt-1.5 text-sm font-medium text-[#9b2415]" : "hint empty:hidden"}>{error ?? f.hint}</p>
+            <p id={`${id}-${f.name}-d`} className={error ? "mt-1.5 text-sm font-medium text-danger" : "hint empty:hidden"}>{error ?? f.hint}</p>
           </div>
         );
       })}
@@ -60,7 +60,7 @@ export function AuthForm({ mode, action, next, submitLabel }: {
             {visible ? <EyeOff aria-hidden className="size-5" /> : <Eye aria-hidden className="size-5" />}
           </button>
         </div>
-        <p id={`${id}-password-d`} className={passwordError ? "mt-1.5 text-sm font-medium text-[#9b2415]" : "hint empty:hidden"}>
+        <p id={`${id}-password-d`} className={passwordError ? "mt-1.5 text-sm font-medium text-danger" : "hint empty:hidden"}>
           {passwordError ?? (mode === "register" ? "At least 8 characters." : null)}
         </p>
       </div>

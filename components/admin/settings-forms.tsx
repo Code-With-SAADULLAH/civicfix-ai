@@ -10,7 +10,7 @@ import { PRIORITIES, PRIORITY_META, type Category, type Department } from "@/lib
 
 function Message({ state }: { state: ActionState }) {
   return (
-    <p role="status" className={state.error ? "text-sm font-medium text-[#9b2415]" : "text-sm font-medium text-brand-700"}>
+    <p role="status" className={state.error ? "text-sm font-medium text-danger" : "text-sm font-medium text-teal-700"}>
       {state.error ?? state.ok}
     </p>
   );
@@ -29,7 +29,7 @@ export function CategoryForm({ category: c, departments }: { category: Category;
   return (
     <form onSubmit={submit} className="px-5 py-5">
       <h3 className="flex items-center gap-2.5 font-semibold">
-        <CategoryIcon id={c.id} className="size-5 text-brand-600" />{c.name}
+        <CategoryIcon id={c.id} className="size-5 text-teal-600" />{c.name}
         <span lang="ur" dir="rtl" className="urdu text-sm font-normal text-muted">{c.nameUr}</span>
       </h3>
       <div className="mt-3 grid items-end gap-3 sm:grid-cols-2 xl:grid-cols-[1.6fr_1fr_1fr_auto_auto]">
@@ -50,7 +50,7 @@ export function CategoryForm({ category: c, departments }: { category: Category;
           <input id={`${id}-h`} name="slaHours" type="number" min={1} max={2160} required defaultValue={c.slaHours} className="input" />
         </div>
         <label className="flex min-h-11 cursor-pointer items-center gap-2.5 text-[15px]">
-          <input type="checkbox" name="isActive" defaultChecked={c.isActive} className="size-5 accent-brand-700" />In use
+          <input type="checkbox" name="isActive" defaultChecked={c.isActive} className="size-5 accent-teal-700" />In use
         </label>
         <button type="submit" disabled={pending || !hydrated} aria-busy={pending} aria-label={`Save ${c.name}`} className="btn-outline">
           {pending && <LoaderCircle aria-hidden className="size-4 animate-spin" />}Save

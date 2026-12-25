@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ComplaintMap } from "@/components/maps/complaint-map";
+import { StatusSteps } from "@/components/status-steps";
 import { Timeline } from "@/components/timeline";
 import { Alert, CitizenText, ListSkeleton, StatusBadge } from "@/components/ui";
 import { areaName } from "@/lib/city";
@@ -32,8 +33,9 @@ async function Detail({ params, searchParams }: PageProps<"/complaints/[id]">) {
       <div className="flex flex-wrap items-center gap-3"><StatusBadge status={c.status} /><span className="font-semibold text-muted">{c.reference}</span></div>
       <h1 className="mt-3 text-3xl font-bold tracking-tight"><CitizenText>{c.title}</CitizenText></h1>
       <p className="mt-2 text-lg text-muted">{STATUS_META[c.status].citizen}</p>
+      {c.status !== "rejected" && <div className="card mt-6 px-2 py-6 sm:px-6"><StatusSteps status={c.status} /></div>}
 
-      <div className="mt-8 grid gap-6 lg:grid-cols-[1.5fr_1fr]">
+      <div className="mt-6 grid gap-6 lg:grid-cols-[1.5fr_1fr]">
         <div className="space-y-6">
           <section className="card p-6">
             <h2 className="text-lg font-semibold">What you reported</h2>
@@ -54,11 +56,11 @@ async function Detail({ params, searchParams }: PageProps<"/complaints/[id]">) {
           <section className="card p-6">
             <h2 className="text-lg font-semibold">Location</h2>
             <p className="mt-1 mb-4 text-muted">{c.address ? <CitizenText>{c.address}</CitizenText> : areaName(c.area)}</p>
-            <ComplaintMap legend={false} className="h-64" label="Complaint location" points={[{ id: c.id, lat: c.lat, lng: c.lng, title: c.title, meta: areaName(c.area), status: c.status, statusLabel: STATUS_META[c.status].label }]} />
+            <ComplaintMap legend={false} className="h-64" label="Complaint location" points={[{ id: c.id, lat: c.lat, lng: c.lng, title: c.title, meta: areaName(c.area), status: c.status, statusLabel: STATUS_META[c.status].label, critical: false }]} />
           </section>
         </div>
         <section className="card self-start p-6">
-          <h2 className="mb-5 text-lg font-semibold">Progress</h2>
+          <h2 className="mb-5 text-lg font-semibold">Updates</h2>
           <Timeline events={events} names={{ category: (v) => category(v)?.name ?? v, department: (v) => department(v)?.name ?? v }} />
         </section>
       </div>
@@ -69,7 +71,7 @@ async function Detail({ params, searchParams }: PageProps<"/complaints/[id]">) {
 export default function ComplaintPage(props: PageProps<"/complaints/[id]">) {
   return (
     <div className="page pt-8">
-      <Link href="/complaints" className="mb-6 inline-flex min-h-11 items-center gap-2 font-medium text-brand-700 hover:underline"><ArrowLeft aria-hidden className="size-4" /> My complaints</Link>
+      <Link href="/complaints" className="mb-6 inline-flex min-h-11 items-center gap-2 font-medium text-teal-700 hover:underline"><ArrowLeft aria-hidden className="size-4" /> My complaints</Link>
       <Suspense fallback={<ListSkeleton rows={4} />}><Detail {...props} /></Suspense>
     </div>
   );

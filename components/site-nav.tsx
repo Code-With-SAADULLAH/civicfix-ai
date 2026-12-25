@@ -21,7 +21,7 @@ export function SiteNav({ user }: Props) {
     { href: "/map", label: "City map" },
     { href: "/track", label: "Track a complaint" },
     ...(user ? [{ href: "/complaints", label: "My complaints" }] : []),
-    ...(user?.isAdmin ? [{ href: "/admin", label: "Admin dashboard" }] : []),
+    ...(user?.isAdmin ? [{ href: "/admin", label: "Staff dashboard" }] : []),
   ] as const;
 
   const items = links.map((l) => (
@@ -31,8 +31,8 @@ export function SiteNav({ user }: Props) {
       onNavigate={() => setOpen(false)}
       aria-current={pathname === l.href ? "page" : undefined}
       className={cx(
-        "flex min-h-11 items-center rounded-lg px-3 text-[15px] font-medium hover:bg-brand-50",
-        pathname === l.href && "bg-brand-50 text-brand-900",
+        "flex min-h-11 items-center rounded-md px-3 text-[15px] font-medium hover:bg-canvas",
+        pathname === l.href ? "bg-canvas font-semibold text-teal-700" : "text-ink",
       )}
     >
       {l.label}
@@ -40,10 +40,10 @@ export function SiteNav({ user }: Props) {
   ));
 
   const bell = user && (
-    <Link href="/notifications" aria-label={`Notifications, ${user.unread} unread`} className="relative grid size-11 place-items-center rounded-lg hover:bg-brand-50">
+    <Link href="/notifications" aria-label={`Notifications, ${user.unread} unread`} className="relative grid size-11 place-items-center rounded-lg hover:bg-canvas">
       <Bell aria-hidden className="size-5" />
       {user.unread > 0 && (
-        <span className="absolute top-1 right-1 grid h-5 min-w-5 place-items-center rounded-full bg-coral px-1 text-xs font-bold">
+        <span className="absolute top-1 right-1 grid h-5 min-w-5 place-items-center rounded-full bg-danger px-1 text-xs font-bold text-white">
           {user.unread > 9 ? "9+" : user.unread}
         </span>
       )}
@@ -56,7 +56,7 @@ export function SiteNav({ user }: Props) {
       <SubmitButton className="btn-ghost">Sign out</SubmitButton>
     </SessionForm>
   ) : (
-    <Link href="/login" className="btn-ghost">Sign in</Link>
+    <Link href="/login" onNavigate={() => setOpen(false)} className="btn-ghost">Sign in</Link>
   );
 
   return (
@@ -70,7 +70,7 @@ export function SiteNav({ user }: Props) {
 
       <div className="ml-auto flex items-center lg:hidden">
         {bell}
-        <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? "Close menu" : "Open menu"} className="grid size-11 place-items-center rounded-lg hover:bg-brand-50">
+        <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? "Close menu" : "Open menu"} className="grid size-11 place-items-center rounded-lg hover:bg-canvas">
           {open ? <X aria-hidden /> : <Menu aria-hidden />}
         </button>
       </div>

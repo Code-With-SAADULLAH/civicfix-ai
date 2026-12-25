@@ -6,6 +6,7 @@ import { Suspense } from "react";
 import { setDuplicate } from "@/app/actions/admin";
 import { UpdateForm } from "@/components/admin/update-form";
 import { ComplaintMap } from "@/components/maps/complaint-map";
+import { StatusSteps } from "@/components/status-steps";
 import { Timeline } from "@/components/timeline";
 import { Alert, CitizenText, ListSkeleton, PriorityLabel, StatusBadge } from "@/components/ui";
 import { SubmitButton } from "@/components/ui/submit-button";
@@ -42,13 +43,15 @@ async function Detail({ params }: Pick<PageProps<"/admin/complaints/[id]">, "par
         <StatusBadge status={c.status} /><PriorityLabel priority={c.priority} />
         <span className="font-semibold text-muted">{c.reference}</span>
       </div>
-      <h1 className="mt-3 text-3xl font-bold tracking-tight"><CitizenText>{c.title}</CitizenText></h1>
+      <h1 className="mt-3 text-[1.75rem] leading-tight font-bold tracking-tight"><CitizenText>{c.title}</CitizenText></h1>
       <p className="mt-2 text-muted">
         Submitted {formatDateTime(c.createdAt)}.{" "}
         {c.resolvedAt
           ? `Resolved ${formatDateTime(c.resolvedAt)}.`
-          : c.status !== "rejected" && <>Target {formatDateTime(c.dueAt)}, <span className={isOverdue(c) ? "font-semibold text-[#b3261e]" : undefined}>{isOverdue(c) ? "overdue since " : ""}{formatRelative(c.dueAt)}</span>.</>}
+          : c.status !== "rejected" && <>Target {formatDateTime(c.dueAt)}, <span className={isOverdue(c) ? "font-semibold text-danger" : undefined}>{isOverdue(c) ? "overdue since " : ""}{formatRelative(c.dueAt)}</span>.</>}
       </p>
+
+      {c.status !== "rejected" && <div className="card mt-6 px-2 py-5 sm:px-6"><StatusSteps status={c.status} /></div>}
 
       {original && (
         <div className="mt-6">
@@ -59,9 +62,9 @@ async function Detail({ params }: Pick<PageProps<"/admin/complaints/[id]">, "par
         </div>
       )}
 
-      <div className="mt-8 grid items-start gap-6 xl:grid-cols-[1.6fr_1fr]">
-        <section className="card p-6 xl:sticky xl:top-6 xl:order-2">
-          <h2 className="mb-4 text-lg font-semibold">Update</h2>
+      <div className="mt-6 grid items-start gap-5 xl:grid-cols-[1.7fr_1fr]">
+        <section className="card p-6 xl:sticky xl:top-20 xl:order-2">
+          <h2 className="mb-4 text-lg font-semibold">Manage complaint</h2>
           <UpdateForm
             current={{ id: c.id, status: c.status, priority: c.priority, categoryId: c.categoryId, departmentId: c.departmentId ?? "", officerId: c.officerId ?? "", updatedAt: c.updatedAt }}
             categories={categories.filter((x) => x.isActive || x.id === c.categoryId).map(({ id, name, departmentId }) => ({ id, name, departmentId }))}
@@ -70,7 +73,7 @@ async function Detail({ params }: Pick<PageProps<"/admin/complaints/[id]">, "par
           />
         </section>
 
-        <div className="min-w-0 space-y-6">
+        <div className="min-w-0 space-y-5">
           {matches.length > 0 && (
             <section className="card border-[#e8c48f] bg-[#fffaf0] p-6">
               <h2 className="flex items-center gap-2 text-lg font-semibold"><Copy aria-hidden className="size-5" />Possible duplicates</h2>
@@ -110,7 +113,7 @@ async function Detail({ params }: Pick<PageProps<"/admin/complaints/[id]">, "par
 
           {ai && (
             <section className="card p-6">
-              <h2 className="flex items-center gap-2 text-lg font-semibold"><ScanSearch aria-hidden className="size-5 text-brand-600" />{ai.source === "claude" ? "Claude’s suggestion" : "Keyword suggestion"}</h2>
+              <h2 className="flex items-center gap-2 text-lg font-semibold"><ScanSearch aria-hidden className="size-5 text-teal-600" />{ai.source === "claude" ? "Claude’s suggestion" : "Keyword suggestion"}</h2>
               <p className="mt-2">{ai.summaryEn}</p>
               <p className="mt-2 text-[15px] text-muted">{ai.reasoning}</p>
               <dl className="mt-4 grid grid-cols-2 gap-4 border-t border-line pt-4 text-[15px] sm:grid-cols-4">
@@ -135,7 +138,7 @@ async function Detail({ params }: Pick<PageProps<"/admin/complaints/[id]">, "par
               {c.address && <CitizenText>{c.address}</CitizenText>}{!c.address.includes(areaName(c.area)) && `${c.address && ", "}${areaName(c.area)}`} ·{" "}
               <a className="link" target="_blank" rel="noreferrer" href={`https://www.openstreetmap.org/?mlat=${c.lat}&mlon=${c.lng}#map=18/${c.lat}/${c.lng}`}>Open in OpenStreetMap</a>
             </p>
-            <ComplaintMap legend={false} className="h-72" label="Complaint location" points={[{ id: c.id, lat: c.lat, lng: c.lng, title: c.title, meta: areaName(c.area), status: c.status, statusLabel: STATUS_META[c.status].label }]} />
+            <ComplaintMap legend={false} className="h-72" label="Complaint location" points={[{ id: c.id, lat: c.lat, lng: c.lng, title: c.title, meta: areaName(c.area), status: c.status, statusLabel: STATUS_META[c.status].label, critical: false }]} />
           </section>
 
           <section className="card p-6">
@@ -155,7 +158,7 @@ async function Detail({ params }: Pick<PageProps<"/admin/complaints/[id]">, "par
 export default function AdminComplaintPage({ params }: PageProps<"/admin/complaints/[id]">) {
   return (
     <>
-      <Link href="/admin/complaints" className="mb-4 inline-flex min-h-11 items-center gap-2 font-medium text-brand-700 hover:underline"><ArrowLeft aria-hidden className="size-4" />Complaints</Link>
+      <Link href="/admin/complaints" className="mb-4 inline-flex min-h-11 items-center gap-2 font-medium text-teal-700 hover:underline"><ArrowLeft aria-hidden className="size-4" />Complaints</Link>
       <Suspense fallback={<ListSkeleton rows={6} />}><Detail params={params} /></Suspense>
     </>
   );

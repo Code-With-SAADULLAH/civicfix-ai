@@ -23,8 +23,8 @@ async function Inbox() {
       )}
       <ul className="card divide-y divide-line overflow-hidden">
         {items.map((n) => (
-          <li key={n.id} className={cx(!n.readAt && "bg-brand-50")}>
-            <Link href={n.complaintId ? `/complaints/${n.complaintId}` : "/complaints"} className="block px-5 py-4 hover:bg-brand-100/50">
+          <li key={n.id} className={cx(!n.readAt && "border-l-4 border-teal-600 bg-teal-50/60")}>
+            <Link href={n.complaintId ? `/complaints/${n.complaintId}` : "/complaints"} className="block px-5 py-4 hover:bg-teal-100/50">
               <span className="flex flex-wrap items-baseline justify-between gap-x-4">
                 <span className={n.readAt ? "font-medium" : "font-bold"}>
                   {!n.readAt && <span className="sr-only">Unread: </span>}{n.title}

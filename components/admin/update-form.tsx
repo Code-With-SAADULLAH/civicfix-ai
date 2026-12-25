@@ -82,7 +82,7 @@ function Fields({ current, categories, departments, officers, pending, onSave }:
           {crews.map((o) => <option key={o.id} value={o.id}>{o.name}</option>)}
         </select>
       </div>
-      <div className="grid grid-cols-2 gap-3">
+      <div className="space-y-4">
         <div>
           <label htmlFor={`${id}-p`} className="label">Priority</label>
           <select id={`${id}-p`} name="priority" defaultValue={current.priority} className="input">
@@ -100,7 +100,7 @@ function Fields({ current, categories, departments, officers, pending, onSave }:
         <label htmlFor={`${id}-n`} className="label">Note</label>
         <textarea id={`${id}-n`} name="note" rows={3} maxLength={1000} dir="auto" className="input" />
         <label className="mt-2 flex min-h-8 cursor-pointer items-center gap-2.5 text-[15px]">
-          <input type="checkbox" name="notePublic" className="size-5 accent-brand-700" />Send to the citizen
+          <input type="checkbox" name="notePublic" className="size-5 accent-teal-700" />Send to the citizen
         </label>
       </div>
       <button type="submit" disabled={pending || !hydrated} aria-busy={pending} className="btn-primary w-full">

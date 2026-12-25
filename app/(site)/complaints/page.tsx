@@ -2,6 +2,7 @@ import { ClipboardList, Plus } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { StatusSteps } from "@/components/status-steps";
 import { CategoryIcon, CitizenText, cx, EmptyState, ListSkeleton, PageTitle, StatusBadge } from "@/components/ui";
 import { areaName } from "@/lib/city";
 import { getCatalog, requireUser, store } from "@/lib/data";
@@ -29,11 +30,11 @@ async function History({ searchParams }: Pick<PageProps<"/complaints">, "searchP
   const active = tabs.find((t) => t.key === show) ?? tabs[0];
   return (
     <>
-      <nav aria-label="Filter complaints" className="mb-4 flex gap-1">
+      <nav aria-label="Filter complaints" className="mb-5 flex gap-1 border-b border-line">
         {tabs.map((t) => (
           <Link
             key={t.label} href={t.key ? `/complaints?show=${t.key}` : "/complaints"} aria-current={t === active ? "page" : undefined}
-            className={cx("inline-flex min-h-11 items-center rounded-lg px-4 text-[15px] font-semibold", t === active ? "bg-brand-900 text-white" : "hover:bg-brand-100")}
+            className={cx("-mb-px inline-flex min-h-11 items-center border-b-2 px-4 font-semibold", t === active ? "border-teal-700 text-teal-700" : "border-transparent text-muted hover:text-ink")}
           >
             {t.label} <span className="ml-1.5 font-normal opacity-80">{t.rows.length}</span>
           </Link>
@@ -43,8 +44,8 @@ async function History({ searchParams }: Pick<PageProps<"/complaints">, "searchP
       <ul className="space-y-3">
         {active.rows.map((c) => (
           <li key={c.id}>
-            <Link href={`/complaints/${c.id}`} className="card flex gap-4 p-4 hover:border-brand-700 sm:p-5">
-              <span className="hidden size-11 shrink-0 place-items-center rounded-lg bg-brand-50 text-brand-800 sm:grid"><CategoryIcon id={c.categoryId} /></span>
+            <Link href={`/complaints/${c.id}`} className="card flex gap-4 p-4 hover:border-navy-800 sm:p-5">
+              <span className="hidden size-11 shrink-0 place-items-center rounded-lg bg-teal-50 text-navy-800 sm:grid"><CategoryIcon id={c.categoryId} /></span>
               <span className="min-w-0 flex-1">
                 <span className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
                   <span className="text-lg font-semibold"><CitizenText>{c.title}</CitizenText></span>
@@ -52,6 +53,7 @@ async function History({ searchParams }: Pick<PageProps<"/complaints">, "searchP
                 </span>
                 <span className="mt-1.5 block text-[15px] text-muted">{category(c.categoryId)?.name} · {areaName(c.area)} · {c.reference}</span>
                 <span className="mt-0.5 block text-sm text-muted">Submitted {formatDate(c.createdAt)}, updated {formatRelative(c.updatedAt)}</span>
+                {isOpen(c.status) && <span className="mt-3 block max-w-sm"><StatusSteps compact status={c.status} /></span>}
               </span>
             </Link>
           </li>

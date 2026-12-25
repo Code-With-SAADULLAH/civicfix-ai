@@ -46,7 +46,7 @@ async function Settings() {
         <h2 className="text-lg font-semibold">Connections</h2>
         <dl className="mt-3 grid gap-4 sm:grid-cols-2">
           <div><dt className="text-sm text-muted">Data</dt><dd className="font-medium">{isDemoMode ? "Demo mode: sample data in a local file" : "Supabase"}</dd></div>
-          <div><dt className="text-sm text-muted">AI</dt><dd className="font-medium">{hasClaude ? "Claude reads text and photos" : "Keyword rules only: photos are not analysed"}</dd></div>
+          <div><dt className="text-sm text-muted">Category and priority suggestions</dt><dd className="font-medium">{hasClaude ? "Claude reads text and photos" : "Keyword rules only: photos are not analysed"}</dd></div>
         </dl>
       </section>
     </div>

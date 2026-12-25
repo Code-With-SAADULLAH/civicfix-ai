@@ -7,16 +7,16 @@ import {
 type Series = { key: string; label: string; color: string };
 
 const TREND: Series[] = [
-  { key: "received", label: "Received", color: "#f47230" },
-  { key: "resolved", label: "Resolved", color: "#00b894" },
+  { key: "received", label: "Received", color: "#d97f06" },
+  { key: "resolved", label: "Resolved", color: "#0f9f84" },
 ];
 const STAGES: Series[] = [
-  { key: "waiting", label: "New or in review", color: "#f47230" },
-  { key: "active", label: "Assigned or in progress", color: "#257de0" },
-  { key: "resolved", label: "Resolved", color: "#00b894" },
+  { key: "waiting", label: "New or under review", color: "#d97f06" },
+  { key: "active", label: "Assigned or in progress", color: "#2f6fd0" },
+  { key: "resolved", label: "Resolved", color: "#0f9f84" },
 ];
 
-const axis = { tick: { fill: "#586762", fontSize: 13 }, tickLine: false, axisLine: false } as const;
+const axis = { tick: { fill: "#526077", fontSize: 13 }, tickLine: false, axisLine: false } as const;
 const day = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
 const shortDate = (v: unknown) => day.format(new Date(`${v}T00:00:00Z`));
 
@@ -55,11 +55,11 @@ export function TrendChart({ data, weekly }: { data: { date: string; received: n
       <div className="h-64">
         <ResponsiveContainer width="100%" height="100%" initialDimension={{ width: 600, height: 256 }}>
           <LineChart data={data} margin={{ top: 8, right: 12, bottom: 0, left: -18 }}>
-            <CartesianGrid vertical={false} stroke="#dde4e1" />
+            <CartesianGrid vertical={false} stroke="#dae1ea" />
             <XAxis dataKey="date" {...axis} tickFormatter={shortDate} minTickGap={36} />
             <YAxis {...axis} allowDecimals={false} width={48} />
             <Tooltip
-              cursor={{ stroke: "#a9b8b2" }}
+              cursor={{ stroke: "#a3b0c2" }}
               content={(p) => <Tip active={p.active} label={p.label} payload={p.payload} series={TREND} title={(l) => (weekly ? `Week from ${shortDate(l)}` : shortDate(l))} />}
             />
             {TREND.map((s) => (
@@ -80,10 +80,10 @@ export function StageChart({ data }: { data: { name: string; waiting: number; ac
       <div style={{ height: data.length * 42 + 30 }}>
         <ResponsiveContainer width="100%" height="100%" initialDimension={{ width: 600, height: 300 }}>
           <BarChart data={data} layout="vertical" margin={{ top: 0, right: 12, bottom: 0, left: 0 }}>
-            <CartesianGrid horizontal={false} stroke="#dde4e1" />
+            <CartesianGrid horizontal={false} stroke="#dae1ea" />
             <XAxis type="number" {...axis} allowDecimals={false} />
-            <YAxis type="category" dataKey="name" {...axis} tick={{ fill: "#14211e", fontSize: 13 }} width={132} />
-            <Tooltip cursor={{ fill: "#edf6f2" }} content={(p) => <Tip active={p.active} label={p.label} payload={p.payload} series={STAGES} />} />
+            <YAxis type="category" dataKey="name" {...axis} tick={{ fill: "#0f1c2e", fontSize: 13 }} width={132} />
+            <Tooltip cursor={{ fill: "#eef2f7" }} content={(p) => <Tip active={p.active} label={p.label} payload={p.payload} series={STAGES} />} />
             {STAGES.map((s) => (
               <Bar key={s.key} dataKey={s.key} stackId="stage" fill={s.color} stroke="#fff" strokeWidth={2} barSize={22} radius={3} isAnimationActive={false} />
             ))}
@@ -94,17 +94,18 @@ export function StageChart({ data }: { data: { name: string; waiting: number; ac
   );
 }
 
-export function CountChart({ data, label }: { data: { name: string; count: number }[]; label: string }) {
-  const series = [{ key: "count", label, color: "#0a7d63" }];
+/** A row may bring its own `fill`, for example a status colour. */
+export function CountChart({ data, label, unit = "" }: { data: { name: string; count: number; fill?: string }[]; label: string; unit?: "%" | "" }) {
+  const series = [{ key: "count", label, color: "#0f857a" }];
   return (
     <div style={{ height: data.length * 36 + 8 }}>
       <ResponsiveContainer width="100%" height="100%" initialDimension={{ width: 600, height: 300 }}>
-        <BarChart data={data} layout="vertical" margin={{ top: 0, right: 36, bottom: 0, left: 0 }}>
+        <BarChart data={data} layout="vertical" margin={{ top: 0, right: 44, bottom: 0, left: 0 }}>
           <XAxis type="number" hide />
-          <YAxis type="category" dataKey="name" {...axis} tick={{ fill: "#14211e", fontSize: 13 }} width={132} interval={0} />
-          <Tooltip cursor={{ fill: "#edf6f2" }} content={(p) => <Tip active={p.active} label={p.label} payload={p.payload} series={series} />} />
-          <Bar dataKey="count" fill="#0a7d63" barSize={18} radius={[0, 4, 4, 0]} isAnimationActive={false}>
-            <LabelList dataKey="count" position="right" fill="#14211e" fontSize={13} fontWeight={600} />
+          <YAxis type="category" dataKey="name" {...axis} tick={{ fill: "#0f1c2e", fontSize: 13 }} width={132} interval={0} />
+          <Tooltip cursor={{ fill: "#eef2f7" }} content={(p) => <Tip active={p.active} label={p.label} payload={p.payload} series={series} />} />
+          <Bar dataKey="count" fill="#0f857a" barSize={18} radius={[0, 4, 4, 0]} isAnimationActive={false}>
+            <LabelList dataKey="count" position="right" formatter={(v) => `${v}${unit}`} fill="#0f1c2e" fontSize={13} fontWeight={600} />
           </Bar>
         </BarChart>
       </ResponsiveContainer>

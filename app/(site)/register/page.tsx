@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { register } from "@/app/actions/auth";
 import { AuthForm } from "@/components/auth-form";
+import { AuthShell } from "@/components/auth-shell";
 import { Skeleton } from "@/components/ui";
 import { safePath } from "@/lib/safe-path";
 
@@ -22,12 +23,16 @@ async function RegisterForm({ searchParams }: Pick<PageProps<"/register">, "sear
 
 export default function RegisterPage({ searchParams }: PageProps<"/register">) {
   return (
-    <div className="mx-auto w-full max-w-md px-4 pt-12">
-      <h1 className="text-3xl font-bold tracking-tight">Create an account</h1>
-      <p className="mt-2 mb-6 text-muted">So we can tell you what happens to your complaint.</p>
-      <div className="card p-6">
-        <Suspense fallback={<Skeleton className="h-96" />}><RegisterForm searchParams={searchParams} /></Suspense>
-      </div>
-    </div>
+    <AuthShell
+      title="Create an account"
+      intro="An account lets us tell you what happens to your complaint."
+      points={[
+        "Report in English, Urdu or Roman Urdu",
+        "Follow each complaint from review to repair",
+        "Your name and contact details never appear on the public map",
+      ]}
+    >
+      <Suspense fallback={<Skeleton className="h-96" />}><RegisterForm searchParams={searchParams} /></Suspense>
+    </AuthShell>
   );
 }

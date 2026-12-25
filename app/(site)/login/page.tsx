@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { login } from "@/app/actions/auth";
 import { AuthForm } from "@/components/auth-form";
+import { AuthShell } from "@/components/auth-shell";
 import { DemoEntry } from "@/components/demo-entry";
 import { Skeleton } from "@/components/ui";
 import { safePath } from "@/lib/safe-path";
@@ -23,13 +24,17 @@ async function LoginForm({ searchParams }: Pick<PageProps<"/login">, "searchPara
 
 export default function LoginPage({ searchParams }: PageProps<"/login">) {
   return (
-    <div className="mx-auto w-full max-w-md px-4 pt-12">
-      <h1 className="text-3xl font-bold tracking-tight">Sign in</h1>
-      <p className="mt-2 mb-6 text-muted">See your complaints and report new problems.</p>
-      <div className="card p-6">
-        <Suspense fallback={<Skeleton className="h-64" />}><LoginForm searchParams={searchParams} /></Suspense>
-        <DemoEntry role="citizen" />
-      </div>
-    </div>
+    <AuthShell
+      title="Sign in"
+      intro="See your complaints and report new problems."
+      points={[
+        "Every complaint you sent, with its status and history",
+        "A notification whenever something changes",
+        "Your details stay between you and municipal staff",
+      ]}
+    >
+      <Suspense fallback={<Skeleton className="h-64" />}><LoginForm searchParams={searchParams} /></Suspense>
+      <DemoEntry role="citizen" />
+    </AuthShell>
   );
 }

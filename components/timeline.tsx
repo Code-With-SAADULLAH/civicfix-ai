@@ -33,11 +33,11 @@ export function Timeline({ events, names, staff = false }: { events: ComplaintEv
     <ol className="space-y-5">
       {[...events].reverse().map((e, i) => (
         <li key={e.id} className="relative pl-7">
-          <span aria-hidden className={cx("absolute top-1.5 left-0 size-3 rounded-full border-2", i === 0 ? "border-brand-700 bg-brand-700" : "border-[#a9b8b2] bg-white")} />
+          <span aria-hidden className={cx("absolute top-1.5 left-0 size-3 rounded-full border-2", i === 0 ? "border-teal-700 bg-teal-700" : "border-[#a3b0c2] bg-white")} />
           {i < events.length - 1 && <span aria-hidden className="absolute top-5 bottom-[-1.15rem] left-[5px] w-0.5 bg-line" />}
           <p className="font-semibold">{describe(e, names)}</p>
           {e.note && (
-            <p className={cx("mt-1.5 rounded-lg px-3 py-2 text-[15px] whitespace-pre-line", e.isPublic ? "bg-brand-50" : "bg-[#fff7df]")}>
+            <p className={cx("mt-1.5 rounded-lg px-3 py-2 text-[15px] whitespace-pre-line", e.isPublic ? "bg-teal-50" : "bg-[#fff7df]")}>
               <CitizenText>{e.note}</CitizenText>
             </p>
           )}

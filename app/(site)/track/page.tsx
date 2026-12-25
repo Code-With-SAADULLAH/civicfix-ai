@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Form from "next/form";
 import { headers } from "next/headers";
 import { Suspense } from "react";
+import { StatusSteps } from "@/components/status-steps";
 import { CitizenText, EmptyState, PageTitle, Skeleton, StatusBadge } from "@/components/ui";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { areaName } from "@/lib/city";
@@ -52,14 +53,15 @@ async function Result({ searchParams }: Pick<PageProps<"/track">, "searchParams"
       )}
 
       {found && (
-        <article className="card mt-8 max-w-2xl p-6">
+        <article className="card mt-8 max-w-4xl p-5 sm:p-7">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="font-semibold text-muted">{found.reference}</p>
             <StatusBadge status={found.status} />
           </div>
           <h2 className="mt-3 text-2xl font-bold"><CitizenText>{found.title}</CitizenText></h2>
           <p className="mt-2 text-muted">{STATUS_META[found.status].citizen}</p>
-          <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-line pt-5 text-[15px]">
+          <div className="mt-7 empty:hidden"><StatusSteps status={found.status} /></div>
+          <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-line pt-5 text-[15px] sm:grid-cols-3">
             {[
               ["Category", category(found.categoryId)?.name],
               ["Area", areaName(found.area)],
@@ -70,7 +72,7 @@ async function Result({ searchParams }: Pick<PageProps<"/track">, "searchParams"
               <div key={k}><dt className="text-sm text-muted">{k}</dt><dd className="font-medium">{v}</dd></div>
             ))}
           </dl>
-          <h3 className="mt-6 border-t border-line pt-5 font-semibold">Progress</h3>
+          <h3 className="mt-6 border-t border-line pt-5 font-semibold">Status history</h3>
           <ol className="mt-3 space-y-2">
             {[...found.history].reverse().map((h) => (
               <li key={h.at} className="flex flex-wrap justify-between gap-x-4 text-[15px]">

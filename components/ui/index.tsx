@@ -19,12 +19,12 @@ export function CategoryIcon({ id, className = "size-5" }: { id: string; classNa
 }
 
 const STATUS_STYLE: Record<Status, [LucideIcon, string]> = {
-  submitted: [CircleDashed, "bg-[#fff0e7] text-[#8a3708]"],
-  in_review: [Eye, "bg-[#fff0e7] text-[#8a3708]"],
-  assigned: [CircleDot, "bg-[#e6f0fd] text-[#114d95]"],
-  in_progress: [Wrench, "bg-[#e6f0fd] text-[#114d95]"],
-  resolved: [CheckCircle2, "bg-[#dbf6ee] text-[#00604c]"],
-  rejected: [CircleSlash, "bg-[#eaeeec] text-[#46534f]"],
+  submitted: [CircleDashed, "bg-[#fdf2df] text-[#7f4700]"],
+  in_review: [Eye, "bg-[#fdf2df] text-[#7f4700]"],
+  assigned: [CircleDot, "bg-[#e8f0fc] text-[#1c4b94]"],
+  in_progress: [Wrench, "bg-[#e8f0fc] text-[#1c4b94]"],
+  resolved: [CheckCircle2, "bg-[#dff4ef] text-[#0a5a4c]"],
+  rejected: [CircleSlash, "bg-[#e9edf2] text-[#435066]"],
 };
 export function StatusBadge({ status }: { status: Status }) {
   const [Icon, style] = STATUS_STYLE[status];
@@ -39,8 +39,8 @@ export function StatusBadge({ status }: { status: Status }) {
 const PRIORITY_STYLE: Record<Priority, [LucideIcon, string]> = {
   low: [ChevronDown, "text-muted"],
   medium: [Equal, "text-ink"],
-  high: [ChevronUp, "text-[#a54405]"],
-  critical: [ChevronsUp, "text-[#b3261e]"],
+  high: [ChevronUp, "text-[#96500a]"],
+  critical: [ChevronsUp, "text-danger"],
 };
 export function PriorityLabel({ priority }: { priority: Priority }) {
   const [Icon, style] = PRIORITY_STYLE[priority];
@@ -65,7 +65,7 @@ export function PageTitle({ title, children, action }: { title: ReactNode; child
   return (
     <div className="flex flex-wrap items-end justify-between gap-4">
       <div className="min-w-0">
-        <h1 className="text-3xl font-bold tracking-tight">{title}</h1>
+        <h1 className="text-[1.75rem] leading-tight font-bold tracking-tight">{title}</h1>
         {children && <div className="mt-2 max-w-2xl text-muted">{children}</div>}
       </div>
       {action}
@@ -76,7 +76,7 @@ export function PageTitle({ title, children, action }: { title: ReactNode; child
 export function EmptyState({ icon: Icon, title, children, action }: { icon: LucideIcon; title: string; children?: ReactNode; action?: ReactNode }) {
   return (
     <div className="card flex flex-col items-center px-6 py-14 text-center">
-      <Icon aria-hidden className="size-9 text-brand-600" strokeWidth={1.5} />
+      <Icon aria-hidden className="size-9 text-teal-600" strokeWidth={1.5} />
       <h2 className="mt-4 text-lg font-semibold">{title}</h2>
       {children && <p className="mt-1.5 max-w-md text-muted">{children}</p>}
       {action && <div className="mt-5">{action}</div>}
@@ -88,7 +88,7 @@ export function Alert({ tone = "error", children }: { tone?: "error" | "info" | 
   const style = {
     error: "border-[#f0b9b1] bg-[#fdf0ee] text-[#7d1d12]",
     info: "border-[#bcd4f3] bg-[#eef5fe] text-[#143f73]",
-    success: "border-[#a5dfcf] bg-[#e8f8f3] text-[#00503f]",
+    success: "border-[#a9dcd3] bg-teal-50 text-[#0a4f47]",
   }[tone];
   const Icon = tone === "success" ? CheckCircle2 : TriangleAlert;
   return (
@@ -100,7 +100,7 @@ export function Alert({ tone = "error", children }: { tone?: "error" | "info" | 
 }
 
 export const Skeleton = ({ className }: { className?: string }) => (
-  <div aria-hidden className={cx("animate-pulse rounded-lg bg-[#e3eae7]", className)} />
+  <div aria-hidden className={cx("animate-pulse rounded-lg bg-[#e2e8ef]", className)} />
 );
 
 export function ListSkeleton({ rows = 5 }: { rows?: number }) {

@@ -1,5 +1,7 @@
 {
   "name": "civicfix-ai",
+  "description": "CivicFix: civic reporting and municipal management platform for Lahore, Pakistan",
+  "author": "Saad Ullah",
   "version": "2.0.0",
   "author": "Saad Ullah",
   "private": true,

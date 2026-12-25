@@ -62,3 +62,10 @@ export const getCatalog = cache(async () => {
     department: (id: string | null) => departments.find((d) => d.id === id),
   };
 });
+
+/** What the public may see of every complaint, read once per request. */
+export const getPublicComplaints = cache(async () => {
+  assertConfigured();
+  await io();
+  return store.listPublic();
+});

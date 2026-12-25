@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Form from "next/form";
 import Link from "next/link";
 import { Suspense } from "react";
+import { SampleTag } from "@/components/demo-banner";
 import { ComplaintMap } from "@/components/maps/complaint-map";
 import { PageTitle, Skeleton } from "@/components/ui";
 import { SelectField } from "@/components/ui/select-field";
@@ -25,7 +26,7 @@ async function Results({ searchParams }: Pick<PageProps<"/admin/map">, "searchPa
   const { points, hotspots } = await toMapData(rows, (id) => `/admin/complaints/${id}`);
   return (
     <>
-      <Form action="/admin/map" key={JSON.stringify(filterQuery(filter))} className="flex flex-wrap items-end gap-3">
+      <Form action="/admin/map" key={JSON.stringify(filterQuery(filter))} className="card flex flex-wrap items-end gap-3 p-4">
         <SelectField label="Status" name="status" value={filter.status ?? "all"} options={[["all", "Any status"], ...Object.entries(STATUS_FILTERS)]} />
         <SelectField label="Category" name="category" value={filter.category} all="Any category" options={categories.map((c) => [c.id, c.name])} />
         <SelectField label="Priority" name="priority" value={filter.priority} all="Any priority" options={PRIORITIES.map((p) => [p, PRIORITY_META[p].label])} />
@@ -34,13 +35,13 @@ async function Results({ searchParams }: Pick<PageProps<"/admin/map">, "searchPa
         {Object.keys(params).length > 0 && <Link href="/admin/map" className="btn-ghost">Clear</Link>}
       </Form>
       <p role="status" className="mt-5 mb-3 text-muted"><strong className="text-ink">{rows.length}</strong> complaint{rows.length === 1 ? "" : "s"} shown</p>
-      <ComplaintMap points={points} hotspots={hotspots} label="Complaints on the map" className="h-[60vh] min-h-96" />
+      <ComplaintMap points={points} hotspots={hotspots} list label="Complaints on the map" className="h-[62vh] min-h-96" />
       <h2 className="mt-8 text-lg font-semibold">Hotspots</h2>
       {hotspots.length ? (
         <ol className="card mt-3 divide-y divide-line">
           {hotspots.map((h) => (
             <li key={`${h.lat},${h.lng}`} className="flex gap-5 px-5 py-4">
-              <strong className="font-display text-2xl tabular-nums">{h.count}</strong>
+              <strong className="text-2xl tabular-nums">{h.count}</strong>
               <span className="self-center">{h.label}</span>
             </li>
           ))}
@@ -55,8 +56,8 @@ async function Results({ searchParams }: Pick<PageProps<"/admin/map">, "searchPa
 export default function AdminMapPage({ searchParams }: PageProps<"/admin/map">) {
   return (
     <>
-      <PageTitle title="Map" />
-      <div className="mt-6"><Suspense fallback={<Skeleton className="h-[70vh]" />}><Results searchParams={searchParams} /></Suspense></div>
+      <PageTitle title={`${CITY.name} map`} action={<SampleTag />} />
+      <div className="mt-5"><Suspense fallback={<Skeleton className="h-[70vh]" />}><Results searchParams={searchParams} /></Suspense></div>
     </>
   );
 }

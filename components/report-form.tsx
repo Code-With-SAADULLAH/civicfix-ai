@@ -1,6 +1,6 @@
 "use client";
 
-import { ImagePlus, LoaderCircle, Sparkles, X } from "lucide-react";
+import { ImagePlus, CircleCheck, Circle, ListChecks, LoaderCircle, Phone, X } from "lucide-react";
 import { useEffect, useRef, useState, useTransition, type ReactNode } from "react";
 import { analyzeDraft, findNearby, submitComplaint, type AnalyzeResult, type NearbyReport } from "@/app/actions/complaints";
 import { shrinkImage } from "@/lib/shrink-image";
@@ -10,11 +10,12 @@ import { Alert, CategoryIcon, CitizenText, cx, PriorityLabel } from "./ui";
 type CategoryOption = { id: string; name: string; nameUr: string };
 type Suggestion = Extract<AnalyzeResult, { ok: true }>;
 
-function Section({ title, hint, children }: { title: string; hint?: string; children: ReactNode }) {
+function Section({ step, title, children }: { step: number; title: string; children: ReactNode }) {
   return (
     <section className="card p-5 sm:p-7">
-      <h2 className="text-xl font-semibold">{title}</h2>
-      {hint && <p className="mt-1 text-[15px] text-muted">{hint}</p>}
+      <h2 className="flex items-center gap-3 text-xl font-semibold">
+        <span aria-hidden className="grid size-7 place-items-center rounded-full bg-navy-900 text-sm text-white">{step}</span>{title}
+      </h2>
       <div className="mt-5">{children}</div>
     </section>
   );
@@ -107,16 +108,19 @@ export function ReportForm({ categories, readsPhotos }: { categories: CategoryOp
   }
 
   const ready = description.trim().length >= 10;
-  const missing = [
-    !ready && "a description",
-    title.trim().length < 3 && "a title",
-    !categoryId && "a category",
-    !location && "a location",
-  ].filter(Boolean) as string[];
+  const checklist = [
+    { label: "Description", need: "a description", done: ready },
+    { label: "Title", need: "a title", done: title.trim().length >= 3 },
+    { label: "Category", need: "a category", done: Boolean(categoryId) },
+    { label: "Location", need: "a location", done: Boolean(location) },
+    { label: "Photo (optional)", done: Boolean(photo) },
+  ];
+  const missing = checklist.flatMap((c) => (c.need && !c.done ? [c.need] : []));
 
   return (
-    <form className="mt-8 space-y-5" onSubmit={(e) => { e.preventDefault(); submit(); }}>
-      <Section title="What is wrong?">
+    <form className="mt-8 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_19rem]" onSubmit={(e) => { e.preventDefault(); submit(); }}>
+      <div className="min-w-0 space-y-5">
+      <Section step={1} title="What is wrong?">
         <label htmlFor="description" className="label">Describe the problem</label>
         <textarea
           id="description" dir="auto" rows={5} maxLength={2000} className="input" value={description}
@@ -131,7 +135,7 @@ export function ReportForm({ categories, readsPhotos }: { categories: CategoryOp
           <div className="relative">
             {/* eslint-disable-next-line @next/next/no-img-element -- local preview of a file that has not been uploaded */}
             <img src={photo.url} alt="Your photo" className="max-h-80 w-full rounded-lg bg-canvas object-contain" />
-            <button type="button" onClick={() => { URL.revokeObjectURL(photo.url); setPhoto(null); invalidate(); }} className="btn absolute top-3 right-3 bg-white shadow-md hover:bg-brand-50">
+            <button type="button" onClick={() => { URL.revokeObjectURL(photo.url); setPhoto(null); invalidate(); }} className="btn absolute top-3 right-3 bg-white shadow-md hover:bg-teal-50">
               <X aria-hidden className="size-4" /> Remove
             </button>
           </div>
@@ -140,9 +144,9 @@ export function ReportForm({ categories, readsPhotos }: { categories: CategoryOp
             htmlFor="photo"
             onDragOver={(e) => e.preventDefault()}
             onDrop={(e) => { e.preventDefault(); choosePhoto(e.dataTransfer.files[0]); }}
-            className="flex min-h-28 flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed border-[#b9c5c0] px-4 py-6 text-center hover:border-brand-700 hover:bg-brand-50 peer-focus-visible:outline-3 peer-focus-visible:outline-active"
+            className="flex min-h-28 flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed border-[#b4bfce] px-4 py-6 text-center hover:border-teal-700 hover:bg-teal-50 peer-focus-visible:outline-3 peer-focus-visible:outline-active"
           >
-            {readingPhoto ? <LoaderCircle aria-hidden className="size-6 animate-spin text-brand-700" /> : <ImagePlus aria-hidden className="size-6 text-brand-700" />}
+            {readingPhoto ? <LoaderCircle aria-hidden className="size-6 animate-spin text-teal-700" /> : <ImagePlus aria-hidden className="size-6 text-teal-700" />}
             <span className="font-semibold">{readingPhoto ? "Preparing your photo…" : "Take or choose a photo"}</span>
             <span className="text-sm text-muted">JPEG, PNG or WebP</span>
           </label>
@@ -151,8 +155,8 @@ export function ReportForm({ categories, readsPhotos }: { categories: CategoryOp
 
         <div className="mt-6 border-t border-line pt-5">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
-            <button type="button" onClick={analyze} disabled={!ready || analyzing} aria-busy={analyzing} className="btn-primary">
-              {analyzing ? <LoaderCircle aria-hidden className="size-4 animate-spin" /> : <Sparkles aria-hidden className="size-4" />}
+            <button type="button" onClick={analyze} disabled={!ready || analyzing} aria-busy={analyzing} className="btn-outline">
+              {analyzing ? <LoaderCircle aria-hidden className="size-4 animate-spin" /> : <ListChecks aria-hidden className="size-4" />}
               {analyzing ? "Analysing…" : suggestion ? "Analyse again" : "Suggest category and title"}
             </button>
             <p className="min-w-0 flex-1 basis-60 text-sm text-muted">
@@ -162,7 +166,7 @@ export function ReportForm({ categories, readsPhotos }: { categories: CategoryOp
           {error?.place === "analysis" && <div className="mt-4"><Alert>{error.text}</Alert></div>}
           <div aria-live="polite">
             {suggestion && (
-              <div className="mt-5 rounded-lg bg-lime-soft p-4 text-brand-950">
+              <div className="mt-5 rounded-md border border-teal-200 bg-teal-50 p-4">
                 <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
                   <span className="font-semibold">{categories.find((c) => c.id === suggestion.analysis.categoryId)?.name}</span>
                   <PriorityLabel priority={suggestion.analysis.priority} />
@@ -179,7 +183,7 @@ export function ReportForm({ categories, readsPhotos }: { categories: CategoryOp
         </div>
       </Section>
 
-      <Section title="Check the details">
+      <Section step={2} title="Check the details">
         <label htmlFor="title" className="label">Short title</label>
         <input id="title" dir="auto" maxLength={120} className="input" value={title} onChange={(e) => setTitle(e.target.value)} />
         <p className="hint">Shown on the public city map.</p>
@@ -187,9 +191,9 @@ export function ReportForm({ categories, readsPhotos }: { categories: CategoryOp
           <legend className="label">Category</legend>
           <div className="grid gap-2 sm:grid-cols-2">
             {categories.map((c) => (
-              <label key={c.id} className={cx("flex min-h-14 cursor-pointer items-center gap-3 rounded-lg border px-3.5 py-2 has-focus-visible:outline-3 has-focus-visible:outline-active", categoryId === c.id ? "border-brand-900 bg-brand-50 ring-1 ring-brand-900" : "border-line hover:border-brand-700")}>
+              <label key={c.id} className={cx("flex min-h-14 cursor-pointer items-center gap-3 rounded-lg border px-3.5 py-2 has-focus-visible:outline-3 has-focus-visible:outline-active", categoryId === c.id ? "border-teal-700 bg-teal-50 ring-1 ring-teal-700" : "border-line hover:border-teal-700")}>
                 <input type="radio" name="category" value={c.id} checked={categoryId === c.id} onChange={() => setCategoryId(c.id)} className="sr-only" />
-                <CategoryIcon id={c.id} className="size-5 shrink-0 text-brand-700" />
+                <CategoryIcon id={c.id} className="size-5 shrink-0 text-teal-700" />
                 <span className="min-w-0 flex-1 font-medium">{c.name}</span>
                 <span lang="ur" dir="rtl" className="urdu text-sm text-muted">{c.nameUr}</span>
               </label>
@@ -198,7 +202,7 @@ export function ReportForm({ categories, readsPhotos }: { categories: CategoryOp
         </fieldset>
       </Section>
 
-      <Section title="Where is it?">
+      <Section step={3} title="Where is it?">
         <LocationPicker value={location} onChange={setLocation} />
         <label htmlFor="address" className="label mt-5">Landmark or address <span className="font-normal text-muted">(optional)</span></label>
         <input id="address" dir="auto" maxLength={200} className="input" value={address} onChange={(e) => setAddress(e.target.value)} placeholder="Street 4, opposite the mosque" />
@@ -218,7 +222,7 @@ export function ReportForm({ categories, readsPhotos }: { categories: CategoryOp
 
       {error?.place === "submit" && <Alert>{error.text}</Alert>}
       <div className="flex flex-wrap items-center gap-4">
-        <button type="submit" disabled={submitting || analyzing || missing.length > 0} aria-busy={submitting} aria-describedby="missing" className="btn-accent min-h-12 px-6 text-base">
+        <button type="submit" disabled={submitting || analyzing || missing.length > 0} aria-busy={submitting} aria-describedby="missing" className="btn-primary min-h-12 px-6 text-base">
           {submitting && <LoaderCircle aria-hidden className="size-4 animate-spin" />}
           {submitting ? "Submitting…" : "Submit complaint"}
         </button>
@@ -226,6 +230,29 @@ export function ReportForm({ categories, readsPhotos }: { categories: CategoryOp
           {missing.length > 0 && `Still needed: ${new Intl.ListFormat("en").format(missing)}.`}
         </p>
       </div>
+      </div>
+
+      <aside className="space-y-5 max-lg:hidden lg:sticky lg:top-24">
+        <section className="card p-5">
+          <h2 className="font-semibold">Your report</h2>
+          <ul className="mt-3 space-y-2.5 text-[15px]">
+            {checklist.map((c) => (
+              <li key={c.label} className={cx("flex items-center gap-2.5", !c.done && "text-muted")}>
+                {c.done ? <CircleCheck aria-hidden className="size-5 text-teal-600" /> : <Circle aria-hidden className="size-5 text-[#a3b0c2]" />}
+                {c.label}<span className="sr-only">{c.done ? ": done" : ": not filled in"}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+        <section className="card p-5 text-[15px]">
+          <h2 className="font-semibold">After you submit</h2>
+          <p className="mt-2 text-muted">You get a reference number. Staff review the complaint, assign a crew, and you are notified at every change.</p>
+        </section>
+        <p className="flex gap-3 rounded-lg border border-[#f0b9b1] bg-[#fdf0ee] p-4 text-[15px] text-[#7d1d12]">
+          <Phone aria-hidden className="mt-0.5 size-5 shrink-0" />
+          <span>Is someone in danger now? Do not wait for a reply here. Call <a href="tel:1122" className="font-semibold underline underline-offset-4">Rescue 1122</a>.</span>
+        </p>
+      </aside>
     </form>
   );
 }
