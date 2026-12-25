@@ -1,4 +1,4 @@
-# CivicFix AI: project status and handover
+# CivicFix: project status and handover
 
 To resume: read this file, run `git log --oneline` and `git status`, then continue from
 the first unticked task. Update this file with every checkpoint.
@@ -17,14 +17,16 @@ Done
 - [x] Final polish: footer and author credit (Saad Ullah), full retest, screenshots and demo video in `submission/`
 - [x] Fixed: after signing in, "Report a problem" could show the sign-in page again. Signing in and out now loads the next page in full (`components/ui/session-form.tsx`)
 - [x] Hosted demo on Vercel: https://civicfix-ai-lemon.vercel.app (project `civicfix-ai`, `DEMO_MODE=true`). Every push to `main` on GitHub deploys it automatically
+- [x] Renamed to CivicFix (name and tagline in `lib/brand.ts`; the package, repository and site address keep their old names on purpose)
+- [x] Redesign: navy and teal palette, new home page, staff queues, complaint table, progress steps, map list and legend, more analytics
+- [x] Accessibility scan (axe, WCAG 2.2 AA) of every page at phone and desktop width
 - [x] `.env.example`, README, GitHub Actions checks, Vercel instructions
 
 Next steps, in order (they need the owner's accounts; README explains each)
-1. Set your own Git name and email, then create the GitHub repository and push.
-2. Create the Supabase project, run both migrations, fill in `.env.local`.
-3. Repeat the browser test against live Supabase, including photo upload and email confirmation.
-4. Add a Claude key and try real photos and the "Ask Claude" button on Analytics.
-5. Add the Supabase and Claude variables to the Vercel project, remove `DEMO_MODE`, and redeploy. This also makes hosted data permanent.
+1. Create the Supabase project, run both migrations, fill in `.env.local`.
+2. Repeat the browser test against live Supabase, including photo upload and email confirmation.
+3. Add a Claude key and try real photos and the "Ask Claude" button on Analytics.
+4. Add the Supabase and Claude variables to the Vercel project, remove `DEMO_MODE`, and redeploy. This also makes hosted data permanent.
 
 Needs the owner's accounts (the app runs in demo mode without them)
 - [ ] Live Supabase project: run both files in `supabase/migrations`, then promote one user to admin
@@ -71,5 +73,6 @@ complaints; the public sees only `list_public_complaints` and `track_complaint`.
 ## Known issues and unfinished work
 
 - Live Supabase and live Claude are untested (see the next steps).
-- "Use my location" was not tested with a real device position.
+- "Use my location" was tested only with a simulated position.
+- Build and run with the same `DEMO_MODE` value: pages are partly prepared during the build.
 - Critical complaints use their category's target time; priority does not shorten it.

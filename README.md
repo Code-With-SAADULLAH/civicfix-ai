@@ -1,42 +1,71 @@
-# CivicFix AI 2.0
+# CivicFix
 
-Citizens of a city report potholes, garbage, water and lighting problems in English, Urdu or Roman
-Urdu. AI suggests the category and priority, staff assign and resolve each complaint, and the
-citizen follows it until it is fixed. The city is Lahore, Pakistan.
+**Better Cities, One Report at a Time.**
 
-Developed by **Saad Ullah**. Not an official government service.
+CivicFix is a civic reporting and municipal management platform for Lahore, Pakistan. Citizens report
+problems such as potholes, garbage and open manholes in English, Urdu or Roman Urdu. Municipal staff
+review, assign and resolve them, and everyone can follow the progress.
 
-- **Live demo:** https://civicfix-ai-lemon.vercel.app (demo mode with invented data; do not enter real personal details)
+Developed by **Saad Ullah**. Not an official government service. In an emergency, call Rescue 1122.
+
+- **Live site:** https://civicfix-ai-lemon.vercel.app (demo mode with sample data; do not enter real personal details)
 - **Source code:** https://github.com/Code-With-SAADULLAH/civicfix-ai
 - **Demo video:** [submission/demo-video.mp4](submission/demo-video.mp4)
+- **Test report and limitations:** [submission/TESTING.md](submission/TESTING.md)
 
 ![Home page](submission/screenshots/01-home.png)
 
+## The problem
+
+City complaints are often made by phone or in person. Citizens get no record and no progress updates, the
+same broken road is reported many times, and departments cannot see where problems cluster or which work is late.
+CivicFix gives each complaint a reference number, a place on the map, a responsible department, a target
+date and a history that both sides can see.
+
 ## Features
 
-**Citizens** register, describe a problem, add a photo, and pick the place on a map. They are warned if
-someone nearby already reported it, get a reference number, and are notified of every status change.
-Anyone can track a reference or browse the city map without an account.
+**Citizens**
 
-**Staff** get a dashboard, search and filters, assignment to departments and crews, notes to the citizen or for staff only,
-duplicate suggestions, a map with hotspots, analytics by period and area, and settings
-for categories, target times and crews.
+- Register and sign in, or track any complaint by reference number without an account
+- Describe a problem in English, Urdu or Roman Urdu, add a photo and pin the place on a map
+- Get a suggested category, priority and title, and a warning if someone nearby already reported the same problem
+- Follow status, history and messages from staff, with notifications inside the app
+- Browse the public city map, which never shows names, contact details, photos or descriptions
 
-**AI** (Claude) reads the text and the photo together and suggests a category, a priority, a title and an English
-summary. It can also write insights from the analytics figures. Without an API key, keyword rules do the
-sorting and the interface says that the photo was not analysed. People always make the final decision.
+**Municipal staff**
+
+- Overview of each stage of the work, with critical and overdue complaints first
+- Queues with counts (new, under review, assigned, in progress, overdue, resolved, closed), search, filters and sorting
+- Assignment to a department and crew, priority, public messages and staff-only notes, duplicate suggestions
+- Map with status and category filters and hotspots
+- Analytics by period and area: trend, categories, statuses, resolution rates, areas, priorities and departments
+- Settings for categories, target times and crews
+
+**Where AI fits.** CivicFix is a complaint management system first. AI is an optional helper that suggests a category, priority,
+title and English summary from the text and photo, and can write insights from the analytics figures. It uses Claude and needs an API key.
+Without one, as on the live site, keyword rules make the suggestions and the interface says that the photo was not analysed.
+People always make the final decision.
+
+## Feature status
+
+| Status | Features |
+| --- | --- |
+| **Working and tested** (in demo mode) | Everything listed above for citizens and staff, with keyword-rule suggestions and computed insights |
+| **Built, not tested live** | Supabase accounts, database and photo storage (the SQL is tested on an in-memory PostgreSQL); Claude photo and text analysis and written insights (tested against a mock server) |
+| **Demo only** | One-click demo accounts, the sample complaints, and storage in a local file, which is temporary on the live site |
+| **Not included** | Email or SMS notifications, a full Urdu interface, separate logins for each department or crew, native mobile apps |
 
 ## Screenshots
 
 | Report with a suggested category | Track a complaint |
 | --- | --- |
-| ![Report form](submission/screenshots/04-report-ai-suggestion.png) | ![Tracking](submission/screenshots/07-track.png) |
-| **Admin dashboard** | **Complaint handling** |
+| ![Report form](submission/screenshots/04-report-suggestion.png) | ![Tracking](submission/screenshots/07-track.png) |
+| **Staff dashboard** | **Complaint handling** |
 | ![Dashboard](submission/screenshots/08-admin-dashboard.png) | ![Complaint](submission/screenshots/10-admin-complaint.png) |
-| **City map with hotspots** | **Analytics** |
+| **Staff map with hotspots** | **Analytics** |
 | ![Map](submission/screenshots/11-admin-map.png) | ![Analytics](submission/screenshots/12-admin-analytics.png) |
 
-They show demo mode with invented data. All of them are in [submission/screenshots](submission/screenshots).
+They show demo mode with sample data. All of them are in [submission/screenshots](submission/screenshots).
 
 ## Run it
 
@@ -97,9 +126,9 @@ After that, every push to `main` updates the live site automatically. Other bran
 same variables set for Vercel's Preview environment.
 
 A deployment without Supabase stops with an error on purpose, because demo mode lets every visitor open the
-admin panel. To host the demo anyway, set `DEMO_MODE=true` and `SESSION_SECRET`. Hosted demo data is temporary and resets often, because
+staff dashboard. To host the demo anyway, set `DEMO_MODE=true` and `SESSION_SECRET` before you build, because pages are partly prepared during the build. Hosted demo data is temporary and resets often, because
 Vercel can run several copies of the app that do not share it: a new account or report can disappear, and busy times make that more likely. Connect Supabase for lasting data.
-In the hosted demo, the contact details of people who register there are hidden from the admin panel.
+In the hosted demo, the contact details of people who register there are hidden from the staff dashboard.
 
 ## Checks
 
@@ -111,27 +140,28 @@ npm run build
 ```
 
 `npm test` runs the SQL migrations on an in-memory PostgreSQL and checks row level security, status rules and
-notifications, along with the AI rules, duplicate detection, analytics and the demo store. Claude is tested against a local mock server.
+notifications, along with the suggestion rules, duplicate detection, analytics and the demo store. Claude is tested against a local mock server.
 GitHub runs the same checks on every push.
 
-## How it works
+## Architecture
 
 Next.js (App Router), React, TypeScript, Tailwind CSS, Supabase, Leaflet with OpenStreetMap, Recharts and the Anthropic SDK.
 
 | Path | Purpose |
 | --- | --- |
 | `app/(site)` | Public and citizen pages |
-| `app/admin` | Staff sign-in and admin panel |
+| `app/admin` | Staff sign-in and municipal operations |
 | `app/actions` | Server actions, each checking who is asking |
 | `lib/store` | One interface with two implementations: a local file and Supabase |
 | `lib/ai` | Claude, keyword rules and language detection |
+| `lib/brand.ts` | Product name, tagline and description |
 | `lib/analytics.ts`, `lib/duplicates.ts` | Figures, hotspots, insights and duplicate matching |
 | `supabase/migrations` | Tables, row level security, triggers and the catalogue |
 
 Access is checked twice: in every page and action, and again by row level security in the database. Photos are
 private to the citizen and staff. The public map shows titles and places but no descriptions, photos or names.
 
-## Limits
+## Limitations
 
 - Live Supabase and live Claude have not been tested yet: the SQL runs in the tests on an in-memory PostgreSQL, and Claude is a mock server there.
 - The interface is in English with Urdu labels for categories. Complaints can be written in either language.
